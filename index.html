@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Speak">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Speak With Precision</title>
-<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations, meetings, tough conversations and networking, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
+<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations, meetings, tough conversations, networking and ceremonial speeches, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ header{background:var(--band);color:#fff;padding-top:22px;padding-bottom:0}
 .stat small{display:block;font-weight:500;color:#cfe5d7;font-size:13px;line-height:1.1}
 .ring{width:58px;height:58px}
 nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
-nav a{color:#d5eadc;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap}
+nav a{flex:none;color:#d5eadc;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap}
 nav a.on{background:var(--bg);color:var(--ink)}
 nav a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 main{padding-top:24px;padding-bottom:56px}
@@ -142,7 +142,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
 .flash h2{font-size:clamp(34px,6vw,52px)}
 .flash .wc{text-align:left;margin:16px auto 0;max-width:640px}
 .hide{display:none!important}
-@media(max-width:600px){.path:before{top:21px}.dot{width:44px;height:44px;font-size:16px}.node{font-size:12px}.opts{grid-template-columns:minmax(0,1fr)}.stats{gap:12px}.ring{width:48px;height:48px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.2em}}
+@media(max-width:600px){.seg{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:calc(-1*max(4vw,16px));scrollbar-width:thin}.seg button,.seg span{flex:none}.path:before{top:21px}.dot{width:44px;height:44px;font-size:16px}.node{font-size:12px}.opts{grid-template-columns:minmax(0,1fr)}.stats{gap:12px}.ring{width:48px;height:48px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.2em}}
 </style>
 </head>
 <body>
@@ -702,9 +702,180 @@ rew:[
 ["So, yeah, it was nice, maybe we can talk again or something sometime.","I'd like to continue this conversation. May I email you to arrange a call?"],
 ["I applied because I saw the advert and the salary is okay.","I applied because this role lets me scale what I've built: stronger teachers and better results."]
 ]};
+/* ---------- More lessons (batch 4) ---------- */
+PASSAGES.push(
+"Every great organisation / is built on small promises kept. / Arrive on time. / Reply when you say you will. / Finish what you start. / Trust is built in the small things.",
+"I want to leave you with one question. / Not what did we do this year, / but who did we become? / I am proud of the answer."
+);
+WORDS.push(
+["The workshop [was very useful].",["was invaluable","was useful plenty","was very very good","helped small"],0,"\"Invaluable\" means extremely useful, not \"without value\"."],
+["We need to [think again about] our approach.",["rethink","think back about","think again again on","see again"],0,"One verb, \"rethink\", replaces four words."],
+["Our income [went up a lot].",["rose sharply","went up plenty","climbed small","increased very well"],0,"Pair a precise verb with a precise adverb: rose sharply, fell slightly."],
+["Please [tell] all staff about the change.",["notify","tell all all","say to","give message to"],0,"\"Notify\" is the formal verb for official information."]
+);
+PROMPTS.push(
+"Explain what makes a good teacher, using one real example.",
+"Describe your leadership style in one minute.",
+"Argue that small changes matter more than big plans."
+);
+SCEN.push(
+["Recommend whether students should wear uniforms on all school days.","PREP"],
+["Describe a time you turned a complaint into an improvement.","STAR"]
+);
+REWRITES.push(
+["I just want to say that, um, the event was kind of successful, I guess.","The event was a success: 300 guests and 12 new partners."],
+["We are trying our best, but things are difficult, you know how it is.","Conditions are difficult. Here is what we are doing about it."],
+["If I may, if you'll permit me, I would like to just maybe say a few words.","Thank you. I have three brief points."]
+);
+ACAD.passages.push(
+"Our question was simple. / Does daily reading aloud / improve vocabulary? / After twelve weeks, / the answer was clear: / yes, / by an average of twenty-two percent.",
+"I want to acknowledge the teachers / who opened their classrooms to us. / Without them, / there is no data, / and no study."
+);
+ACAD.words.push(
+["Our study [is different from] earlier work.",["departs from","is different different from","goes far from","is another from"],0,"\"Departs from\" signals a deliberate new direction."],
+["The trend [became clear] after six weeks.",["emerged","came out small","showed up plenty","appeared up"],0,"Findings \"emerge\" from data."],
+["We [watched] 40 lessons.",["observed","saw","looked at small","checked"],0,"\"Observed\" is the research term for watching systematically."],
+["This [explains why] attendance improved.",["accounts for","explains why why","tells reason","gives why"],0,"\"Accounts for\" = explains the cause of."]
+);
+ACAD.prompts.push(
+"Explain the most important lesson from your last project to new researchers.",
+"Present a recommendation from your research to government officials.",
+"Respond when a panel member says your topic is not important."
+);
+ACAD.scen.push(
+["Open a workshop on assessment for learning for school leaders.","CGC"],
+["An examiner asks what you would do differently if you repeated the study.","AAA"]
+);
+ACAD.rew.push(
+["As you all know, research is very important, and education is very important too.","One in four teachers has never had training in assessment. That is the gap this study addresses."],
+["Um, I'll try to quickly go through like twenty slides in five minutes.","I'll focus on three slides: the question, the finding, and the recommendation."],
+["We kind of found that maybe it works, but we're not totally sure.","Our findings indicate the method works, with one important caveat."]
+);
+MEET.passages.push(
+"Let's go round the table. / One minute each. / What went well this week, / and what is blocking you?",
+"I'd like a decision before we leave the room. / We have two options. / Let's take five minutes / to hear the case for each, / and then decide."
+);
+MEET.words.push(
+["Let's [give everyone a chance to speak].",["hear from everyone","let all talk","give chance chance","allow speaking"],0,"\"Let's hear from everyone\" is short and inclusive."],
+["The meeting [will start] at nine sharp.",["begins","will be starting","is going to begin small","opens up"],0,"Simple present for schedules: \"The meeting begins at nine.\""],
+["Can we [shorten] this item?",["keep this item brief","make it small small","cut it short short","reduce down"],0,"\"Keep it brief\" is polite and clear."],
+["I [support] Musa's suggestion.",["second","back up small","agree to","go with maybe"],0,"In formal meetings, \"I second that\" supports a motion."]
+);
+MEET.prompts.push(
+"Run a quick round-the-table update with five colleagues.",
+"Propose a new policy and ask for a vote.",
+"Respond when a meeting decision is challenged a week later."
+);
+MEET.scen.push(
+["Close a parent-teacher association meeting with clear next steps.","DOD"],
+["Brief your team that two departments will merge next term.","WSW"]
+);
+MEET.rew.push(
+["Can everyone kind of share what they did, if they want to, maybe?","Let's go round the table: one minute each on progress and blockers."],
+["We'll decide later, there's no rush, let's think about it more.","Let's decide today. If we need more data, Amara will bring it on Friday and we'll decide then."],
+["I don't know, what does everybody else think? Whatever you all want is fine.","Here is my recommendation. I'd like to hear concerns before we decide."]
+);
+TOUGH.passages.push(
+"I owe you an apology. / I promised an answer last week, / and I did not deliver it. / Here is the answer now, / and here is why it took longer.",
+"This conversation is not easy for me either. / But you deserve honesty. / Your role is being restructured. / Let me explain what that means for you."
+);
+TOUGH.words.push(
+["Your behaviour in the meeting [was not nice].",["was unprofessional","was not fine","was bad small","was rough-rough"],0,"Name the standard, briefly and neutrally."],
+["I [can't accept] these terms.",["am unable to agree to","refuse totally","won't take small","say no no to"],0,"Firm, but leaves the door open for negotiation."],
+["Let's [stop fighting] and find a solution.",["focus on a solution","end quarrel","stop palaver","cool down small"],0,"Redirect to the future: \"Let's focus on a solution.\""],
+["I [understand] that you are upset.",["can see","hear say","get small","know am"],0,"\"I can see you're upset\" acknowledges without assuming."]
+);
+TOUGH.prompts.push(
+"Tell a volunteer that their help is no longer needed.",
+"Respond to a parent who accuses a teacher of unfairness.",
+"Ask your manager for a pay rise."
+);
+TOUGH.scen.push(
+["Give feedback to a manager who takes credit for your team's work.","SBI"],
+["Explain to staff why their workload will increase next term.","PSB"]
+);
+TOUGH.rew.push(
+["I hate to do this, really, but I think maybe you're not right for this role.","This role isn't the right fit, and I want to talk about what happens next for you."],
+["Can we please not argue? I'm just trying to help, okay?","I want us to solve this together. What would a good outcome look like for you?"],
+["Sorry, I know you're busy, but maybe I could possibly get a small increase?","Based on my results this year, I'd like to discuss a 10 percent salary increase."]
+);
+NET.passages.push(
+"I've followed your work for some time. / Your report on teacher retention / changed how we recruit. / I'd value ten minutes of your advice.",
+"Let me tell you why I'm the right person for this role. / I have done this before. / I have the results to prove it. / And I am ready to do it again, / at a bigger scale.",
+"Thank you for your time today. / I'll send you the proposal by Wednesday, / and I'll call on Friday / to answer any questions."
+);
+NET.words.push(
+["I [heard about] your organisation from a colleague.",["was referred to","got about","heard small of","knew from somewhere"],0,"\"I was referred to you by...\" builds instant credibility."],
+["I'm [looking for a job].",["exploring new opportunities","finding work","searching job","hunting small"],0,"\"Exploring new opportunities\" sounds confident and professional."],
+["Can I [ask you some questions]?",["pick your brain","ask small things","question you","get answers plenty"],0,"\"Could I pick your brain?\" is a friendly networking idiom."],
+["I [did] the planning for the conference.",["spearheaded","did small","made","handled a bit"],0,"Strong verbs show ownership: spearheaded, led, directed."]
+);
+NET.prompts.push(
+"Answer: what makes you different from other candidates?",
+"Answer: describe a conflict with a manager and how you handled it.",
+"End an interview by asking two strong questions.",
+"Leave a 30-second voicemail asking for a meeting."
+);
+NET.scen.push(
+["Pitch yourself to a recruiter at a career fair.","HVA"],
+["Interview question: tell me about a time you exceeded a target.","STAR"],
+["An interviewer says you seem overqualified. Respond.","AAA"]
+);
+NET.rew.push(
+["Do you have any questions? Um, no, I think you covered everything.","Yes: what would success look like in this role after one year?"],
+["I'm good with people and I'm a fast learner and I'm very passionate.","I build strong teams: last year staff turnover fell from 20 to 8 percent."],
+["Hello, it's me, um, I was just calling to maybe follow up, call me back if you want.","Hello, this is the academic lead from our school, following up on our meeting. Could we speak on Thursday? Thank you."]
+);
+/* Track: speeches and ceremonies */
+FW.PPF={name:"Past, present, future",use:"for ceremonial speeches",steps:[["Past","Where we started, or a memory that matters."],["Present","What we celebrate today, and who made it possible."],["Future","Where we go next, and your hope or challenge."]]};
+const CERE={
+passages:[
+"Distinguished guests, / colleagues, / parents, / and above all, / our graduates. / Good afternoon. / Today is your day, / and I will keep my words short / so the celebration can be long.",
+"On behalf of the organising committee, / it is my honour to give the vote of thanks. / First, / to our guest speaker, / for words that will stay with us. / Second, / to our sponsors, / for making today possible.",
+"Thank you for this award. / It carries my name, / but it belongs to my team. / Every late night, / every hard decision, / we made together.",
+"Ten years ago, / this school had forty students / and two classrooms. / Today, / we have six hundred students / and a reputation across the region. / Tomorrow, / we aim even higher.",
+"It is my pleasure to introduce our guest of honour. / She has spent thirty years / opening doors for young women in education. / Please join me in welcoming her."
+],
+words:[
+["It is a [big] honour to be here.",["great","big big","plenty","large"],0,"Honours are \"great\", never \"big\"."],
+["I want to [say thanks to] our sponsors.",["express my gratitude to","say thank you plenty to","give big thanks to","say thanks small to"],0,"\"Express my gratitude\" fits the formality of a ceremony."],
+["[Everybody here],",["Distinguished guests,","All you people,","Everyone everyone,","You all,"],0,"Open a formal speech with a respectful address to the audience."],
+["The graduates [worked very hard].",["showed remarkable dedication","worked very very hard","did plenty work","suffered well"],0,"Celebrate qualities, not only effort."],
+["I [want to finish] by thanking my family.",["will close","want to end off","will finish up small","will stop"],0,"\"I will close by...\" tells the audience the end is near."],
+["Please [stand up for] the national anthem.",["rise for","stand up up for","get up for","raise for"],0,"\"Please rise\" is the formal phrase."],
+["This [prize] means a lot to me.",["recognition","prize small","award thing","gift"],0,"\"Recognition\" shifts focus from the object to its meaning."],
+["[Before I forget], I must thank the caterers.",["I would also like to thank","Before I forget-o","Oh yes, also","Wait, and"],0,"Plan your thank-yous; \"before I forget\" sounds unprepared."]
+],
+prompts:[
+"Give a three-minute welcome address at your school's prize-giving day.",
+"Give a vote of thanks at the end of a conference.",
+"Accept an award on behalf of your team.",
+"Introduce a guest speaker in under one minute.",
+"Give a speech at a staff member's retirement.",
+"Address graduating students with one piece of advice.",
+"Open a community event as the host.",
+"Give a short tribute to a mentor who shaped your career."
+],
+scen:[
+["Give the welcome address at your institution's tenth anniversary.","PPF"],
+["Give a graduation speech to your final-year students.","PPF"],
+["Accept an excellence award for your school at a national ceremony.","PPF"],
+["Give a speech to launch a new library.","PSB"],
+["Give the vote of thanks after a funder's visit.","WSW"],
+["Recommend, in a short speech, that alumni support a scholarship fund.","PREP"]
+],
+rew:[
+["Protocol observed. Um, I am very, very happy to stand before you all today, honestly.","Good afternoon, distinguished guests. It is a great honour to welcome you."],
+["I don't want to take too much of your time, so I'll be brief, very brief, I promise.","I will say three things, and then let the celebration begin."],
+["I want to thank everyone, everybody, all of you, too many people to mention.","I would like to thank three groups who made today possible."],
+["I didn't prepare anything, but I'll just say a few words from my heart.","I want to share one memory that captures what this school means to me."],
+["So, that is all, thank you, thank you very much, thank you all, thank you.","Congratulations, graduates. The future is yours. Thank you."],
+["This award is not really mine, it's nothing special, I just did my job.","This award recognises the work of an outstanding team, and I accept it on their behalf."],
+["Our guest speaker is somebody who has done many, many things, too many to list.","Our guest speaker has trained over 5,000 teachers across West Africa."]
+]};
 const GEN={passages:PASSAGES,words:WORDS,prompts:PROMPTS,scen:SCEN,rew:REWRITES};
-const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings",tough:"Tough conversations",net:"Networking and interviews"};
-const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:f==="tough"?TOUGH[k]:f==="net"?NET[k]:[...GEN[k],...ACAD[k],...MEET[k],...TOUGH[k],...NET[k]]};
+const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings",tough:"Tough conversations",net:"Networking and interviews",cere:"Speeches and ceremonies"};
+const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:f==="tough"?TOUGH[k]:f==="net"?NET[k]:f==="cere"?CERE[k]:[...GEN[k],...ACAD[k],...MEET[k],...TOUGH[k],...NET[k],...CERE[k]]};
 const STEPS=[["warm","Warm-up","Pace and pause"],["words","Sharper words","Precise vocabulary"],["filler","Filler free","60-second talk"],["structure","Structure it","Frameworks"],["rewrite","Power rewrite","Persuasion"]];
 const XP={warm:10,words:20,filler:20,structure:20,rewrite:15};
 const GOAL=85;
@@ -1388,7 +1559,7 @@ function route(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act;
-  if(a==="focus"){if(rec.on)stopRec();S.focus=b.dataset.f;save();if(mode==="practice"){practiceKind=null;renderPractice()}else{L=lessonFor(false);renderToday()}}
+  if(a==="focus"){if(rec.on)stopRec();S.focus=b.dataset.f;save();if(mode==="practice"){practiceKind=null;renderPractice()}else{L=lessonFor(false);renderToday()}const on=document.querySelector(".seg .on");if(on){const sg=on.parentElement;sg.scrollLeft=on.offsetLeft-sg.offsetLeft-(sg.clientWidth-on.offsetWidth)/2}}
   else if(a==="goto"){if(rec.on)stopRec();step=b.dataset.step;L=lessonFor(false);renderToday()}
   else if(a==="next"){step=curStep();renderToday();window.scrollTo({top:0,behavior:"smooth"})}
   else if(a==="pstart"){practiceKind=b.dataset.step;renderPractice()}
