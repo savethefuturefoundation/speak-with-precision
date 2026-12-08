@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Speak">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Speak With Precision</title>
-<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations and meetings, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
+<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations, meetings and tough conversations, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -377,9 +377,166 @@ rew:[
 ["Can somebody maybe look at the problem with the timetable at some point?","Kadiatu, could you review the timetable clash and report back by Thursday?"],
 ["Does anybody have anything else they maybe want to say, or...?","Before we close: is there anything that must be decided today?"]
 ]};
+/* ---------- More lessons (batch 2) ---------- */
+PASSAGES.push(
+"Every organisation says it values people. / The question is / whether our budgets, / our timetables / and our daily habits / prove it. / This year, / I want our actions / to match our words.",
+"I will be brief. / We missed our target by four percent. / We know why. / We have a plan. / And by the end of next quarter, / we will be back on track.",
+"Good communication is not about big words. / It is about the right word, / in the right order, / at the right time. / Simple is not weak. / Simple is strong.",
+"Let me tell you about one student. / She arrived unable to read. / Two years later, / she led the school debate team. / That is what this programme does. / And that is why I am asking for your support."
+);
+WORDS.push(
+["We need to [deal with] the backlog this week.",["clear","do something about","handle small","touch"],0,"\"Clear the backlog\" is the natural professional pairing."],
+["The proposal [is not really clear].",["lacks clarity","is kind of unclear","is not so clear","is blurry-ish"],0,"\"Lacks clarity\" names the problem without hedging."],
+["We [started] a new reading programme.",["launched","started up small","began doing","opened up"],0,"\"Launched\" signals a deliberate, public start."],
+["The figures [don't match].",["are inconsistent","are not same","don't agree well","are different-different"],0,"\"Inconsistent\" is precise and neutral."],
+["I [believe very much] in this project.",["am committed to","believe very very much in","like a lot","really think about"],0,"Commitment sounds stronger than intensity."],
+["The plan [costs too much].",["exceeds our budget","is too costly-costly","is plenty money","is very expensive a lot"],0,"Tie the cost to a reference point: the budget."],
+["Our team [worked really hard].",["went above and beyond","worked very very hard","did plenty work","worked a lot a lot"],0,"An idiom of recognition sounds warmer and more precise."],
+["We should [look again at] the policy.",["revisit","look back again at","see again","check over again"],0,"\"Revisit\" is one word, and professional."],
+["The new rules [make things harder] for staff.",["create obstacles","make it hard small","do problems","make difficult things"],0,"Name the effect: obstacles, delays, costs."],
+["I want to [say thank you to] everyone.",["acknowledge","say thanks plenty to","give thanks small to","thank you to"],0,"\"Acknowledge\" works for formal recognition in speeches."]
+);
+PROMPTS.push(
+"Explain your organisation's mission to someone you meet at a reception.",
+"Convince a sceptical colleague to try a new teaching method.",
+"Describe the best leader you have worked with and why.",
+"Give a one-minute toast at a colleague's farewell.",
+"Explain why you deserve a promotion.",
+"Describe a change you would make if you had a bigger budget.",
+"Persuade young people in your community to stay in education.",
+"Respond to a journalist who asks about a problem at your institution."
+);
+SCEN.push(
+["Recommend whether your organisation should open a second campus.","PREP"],
+["Describe a time you improved a process that was not working.","STAR"],
+["Update donors that a project finished under budget.","WSW"],
+["Pitch a staff wellbeing programme to your board.","PSB"],
+["Describe a time you persuaded someone more senior than you.","STAR"]
+);
+REWRITES.push(
+["I was just wondering if maybe we could perhaps talk about my salary at some point?","I'd like to schedule a conversation about my salary this month."],
+["Our school is kind of good and stuff, and we do a lot of things for students.","Our school raised its pass rate by 20 percent in three years."],
+["It's not really my fault, but the report is going to be a bit late, sorry.","The report will be two days late. I'll deliver it on Thursday."],
+["Thank you so much, I really, really appreciate everything, honestly.","Thank you. Your support made this possible."],
+["We are basically trying to do our best to help the community, you know.","We serve 1,200 families through three community programmes."],
+["Maybe we can kind of think about possibly working together sometime?","Let's explore a partnership. Are you free for a call next Tuesday?"]
+);
+ACAD.passages.push(
+"Our method had three stages. / First, / we surveyed four hundred students. / Second, / we interviewed thirty of them. / Third, / we tested our findings / with their teachers.",
+"This finding surprised us. / We expected boys to benefit more. / In fact, / girls gained twice as much. / I will offer two possible explanations.",
+"So what does this mean for practice? / Three things. / Train teachers early. / Measure progress often. / And involve parents / from the very first week."
+);
+ACAD.words.push(
+["The data [backs up] our second hypothesis.",["supports","backs up small","helps","agrees with a bit"],0,"Data \"supports\" a hypothesis; it rarely \"proves\" it."],
+["We [got] our data from three sources.",["drew","got small","took up","collected up"],0,"\"Drew our data from\" is standard in methods sections."],
+["This [goes against] earlier findings.",["contradicts","goes opposite to","fights","is against kind of"],0,"\"Contradicts\" or \"challenges\" names the relationship precisely."],
+["Let me [explain more about] this table.",["unpack","talk more on","say plenty on","go inside"],0,"\"Let me unpack this\" signals a careful walk-through."],
+["Our sample [was made up of] 120 teachers.",["comprised","was comprised of","made of","had inside"],0,"\"Comprised 120 teachers\" or \"consisted of\". Avoid \"was comprised of\"."],
+["These results [can be used in] other regions.",["are generalisable to","can work for maybe","can go to","fit also"],0,"\"Generalisable\" is the research term. Say it only if your sample supports it."]
+);
+ACAD.prompts.push(
+"Summarise your research in three sentences for a funding panel.",
+"Explain the difference between your study and earlier work.",
+"Present one surprising finding and suggest why it happened.",
+"Respond to a question you cannot answer, without losing credibility.",
+"Introduce a panel discussion you are chairing."
+);
+ACAD.scen.push(
+["Explain to a conference audience why your study used interviews instead of surveys.","PREP"],
+["A reviewer says your conclusion goes beyond your data. Respond.","AAA"],
+["Describe a research project that did not go as planned.","STAR"],
+["Report your pilot study results to the head of department.","WSW"]
+);
+ACAD.rew.push(
+["Um, so this graph, I don't know if you can see it, but it kind of goes up.","This graph shows a steady rise: reading scores up 15 percent in two years."],
+["I'm just a teacher, so I'm not really a proper researcher, but...","I have taught for twelve years, and this study tests what I observed in the classroom."],
+["There are maybe some limitations, like, I guess the sample was small.","A limitation of this study is its sample size: 40 participants in one region."],
+["Sorry, I've run out of time, so I'll just rush through the rest quickly.","I'll close with my key finding and its implication for policy."],
+["In conclusion, yeah, that's basically it, thank you.","In conclusion, timely feedback doubles student progress. Thank you."]
+);
+MEET.passages.push(
+"Before we begin, / a quick reminder of the rules. / Phones on silent. / One person speaks at a time. / And we leave with decisions, / not just discussion.",
+"Thank you for that update. / I have one question. / What do you need from this group / to finish on time?",
+"We are ten minutes from the end. / Let's make sure we leave with clarity. / Who owns each action, / and by when?"
+);
+MEET.words.push(
+["Let's [hear everyone's ideas] quickly.",["do a quick round","talk all","everybody say","speak plenty"],0,"\"Let's do a quick round\" structures input fairly."],
+["Can we [agree] on a date?",["settle","agree small","fix up maybe","decide on maybe"],0,"\"Settle on a date\" sounds decisive."],
+["I'll [send you] the notes later.",["circulate","throw you","pass round small","give over"],0,"\"Circulate\" means send to everyone in the group."],
+["We're [running out of time].",["short on time","finishing time","time is going","late small"],0,"\"We're short on time\" prompts focus without panic."],
+["That's [a good point], but...",["a fair point","a nice point","good-good","a sweet point"],0,"\"A fair point\" acknowledges without full agreement."],
+["Let's [stop here] for today.",["wrap up","end it","finish off small","cut"],0,"\"Let's wrap up\" signals an orderly close."]
+);
+MEET.prompts.push(
+"Present a proposal in a meeting where most people disagree with you.",
+"Ask for a decision from a group that keeps postponing it.",
+"Summarise a long, messy discussion in 30 seconds.",
+"Welcome a new team member at the start of a meeting.",
+"Explain a delay to your manager in a one-to-one meeting."
+);
+MEET.scen.push(
+["In a budget meeting, recommend cutting one programme to fund another.","PREP"],
+["Close a meeting about exam preparation with four agreed actions.","DOD"],
+["A colleague says your department always misses deadlines. Respond.","AAA"],
+["Brief the leadership team that a key staff member is resigning.","WSW"]
+);
+MEET.rew.push(
+["Um, does anybody maybe have any thoughts or anything about this?","Fatima, you work closest to this. What's your view?"],
+["I think we're kind of going round in circles here, you know.","We've heard both views. Let's decide: option A or option B?"],
+["Sorry, I know it's late, but can I just quickly maybe add one tiny thing?","One final point before we close."],
+["So, yeah, I'll maybe try to send the minutes sometime next week.","I'll circulate the minutes by Wednesday."],
+["We can maybe talk about this again later if people want.","Let's park this. I'll add it to next week's agenda."]
+);
+/* Track: tough conversations */
+FW.SBI={name:"Situation, behaviour, impact",use:"for giving feedback",steps:[["Situation","When and where it happened."],["Behaviour","What the person did, observable, no labels."],["Impact","The effect it had, then what you need next."]]};
+const TOUGH={
+passages:[
+"I want to talk with you about yesterday's meeting. / When the report arrived late, / the board could not review it. / That put our funding at risk. / I need it on time next month. / What support do you need?",
+"I have difficult news, / and I want you to hear it from me first. / The grant was not renewed. / No jobs are at risk this year. / Here is what happens next.",
+"I understand why you are frustrated. / You expected a decision last week, / and it did not come. / That is on me. / You will have an answer by Friday.",
+"I can't agree to that price. / What I can offer / is a two-year contract / at the current rate, / with a review after twelve months.",
+"Thank you for raising this with me. / I can see it matters to you. / I need a day to look into it properly. / Let's meet on Thursday at ten."
+],
+words:[
+["I need to [tell you something not nice].",["share some difficult news","say a bad thing small","give you sad talk","tell you not-good"],0,"Signal clearly and calmly that hard news is coming."],
+["Your report was [bad].",["below the standard we agreed","very bad","not fine at all","poor-poor"],0,"Compare work to an agreed standard, not to your feelings."],
+["I'm [not happy] with how this was handled.",["concerned about","vexed about","not okay with","angry small about"],0,"\"Concerned\" is firm without being aggressive."],
+["Can we [find something in the middle]?",["find a compromise","meet small","find middle-middle","shake hands somewhere"],0,"\"Compromise\" is the precise word in negotiation."],
+["That is [not possible for us].",["outside what we can offer","impossible-impossible","not doable small","a no-no"],0,"Frame the limit, then offer an alternative."],
+["I [know how you feel].",["understand your frustration","feel you","know am","feel same"],0,"Name the emotion you see; don't claim to feel it."],
+["We need to [fix this problem between us].",["resolve this","sort out small","settle palaver","clear this thing"],0,"\"Resolve\" is neutral and professional."],
+["[Don't take it personal], but your timekeeping is a problem.",["I'd like to talk about","No offence, but","Don't vex, but","Sorry to say, but"],0,"Skip the warm-up phrase: it makes people defensive. Go straight to the observation."]
+],
+prompts:[
+"Tell a team member their performance is not meeting expectations.",
+"Announce budget cuts to your staff.",
+"Negotiate a better price with a supplier.",
+"Respond to an angry parent who is shouting.",
+"Turn down a colleague's idea without discouraging them.",
+"Tell your manager you disagree with their decision.",
+"Apologise to a partner for a mistake your team made.",
+"Ask for more resources when your team is overloaded."
+],
+scen:[
+["Give feedback to a teacher who has arrived late three times this month.","SBI"],
+["Tell your team that the planned salary increase is delayed.","WSW"],
+["A staff member accuses you of favouritism in a meeting. Respond.","AAA"],
+["Recommend to your board that an underperforming programme be closed.","PREP"],
+["Give feedback to a colleague who interrupts others in meetings.","SBI"],
+["Propose a new workload arrangement to a stressed, sceptical team.","PSB"]
+],
+rew:[
+["I'm so sorry, I hate to say this, but maybe your work hasn't been so great lately?","Your last three reports missed the deadline. Let's talk about what's getting in the way."],
+["Um, so, there's kind of some bad news, I guess, about the budget.","I have difficult news: our budget is cut by 15 percent next year."],
+["I don't want to be rude, but I really don't think that price is fair at all.","That price is above our budget. We can offer 10 percent less on a two-year contract."],
+["Please calm down, you're overreacting.","I can see this matters a great deal to you. Let's work through it together."],
+["It's not that your idea is bad, it's just that, you know, maybe not now.","Your idea has merit. We can't fund it this year; let's revisit it in the spring budget."],
+["I guess I sort of disagree, but you're the boss, so whatever you think.","I see it differently, and I'd like two minutes to explain why before we decide."],
+["Sorry, sorry, it was a mistake, it won't happen again, sorry.","We made a mistake, and I take responsibility. Here is how we're fixing it."]
+]};
 const GEN={passages:PASSAGES,words:WORDS,prompts:PROMPTS,scen:SCEN,rew:REWRITES};
-const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings"};
-const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:[...GEN[k],...ACAD[k],...MEET[k]]};
+const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings",tough:"Tough conversations"};
+const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:f==="tough"?TOUGH[k]:[...GEN[k],...ACAD[k],...MEET[k],...TOUGH[k]]};
 const STEPS=[["warm","Warm-up","Pace and pause"],["words","Sharper words","Precise vocabulary"],["filler","Filler free","60-second talk"],["structure","Structure it","Frameworks"],["rewrite","Power rewrite","Persuasion"]];
 const XP={warm:10,words:20,filler:20,structure:20,rewrite:15};
 const GOAL=85;
