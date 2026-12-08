@@ -1,6 +1,6 @@
 // Offline cache for Speak With Precision.
 // Bump VERSION whenever index.html changes so phones pick up the new lessons.
-const VERSION = "swp-v5";
+const VERSION = "swp-v6";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
