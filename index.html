@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Speak">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Speak With Precision</title>
-<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations, meetings and tough conversations, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
+<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations, meetings, tough conversations and networking, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -534,9 +534,177 @@ rew:[
 ["I guess I sort of disagree, but you're the boss, so whatever you think.","I see it differently, and I'd like two minutes to explain why before we decide."],
 ["Sorry, sorry, it was a mistake, it won't happen again, sorry.","We made a mistake, and I take responsibility. Here is how we're fixing it."]
 ]};
+/* ---------- More lessons (batch 3) ---------- */
+PASSAGES.push(
+"Change is hard. / People do not resist change; / they resist uncertainty. / So my job today / is to make the next six months / as clear as I can.",
+"We do not need more meetings. / We need better decisions. / From today, / every meeting has a purpose, / an owner, / and an end time.",
+"Here is what I know, / here is what I don't know, / and here is what I will do / to find out by Friday."
+);
+WORDS.push(
+["We [got] excellent results this year.",["achieved","got good-good","had small","made up"],0,"\"Achieved\" credits effort; \"got\" sounds like luck."],
+["The project [is going well].",["is on track","is going fine fine","is moving small","is okay-ish"],0,"\"On track\" tells the listener it matches the plan."],
+["[A lot of] parents attended the meeting.",["Over 200","Plenty plenty","Many many","A good number of maybe"],0,"Replace vague amounts with the real number whenever you can."],
+["I [want] your support on this.",["am asking for","want small","need maybe","would kind of like"],0,"\"I am asking for your support\" is direct and respectful."],
+["We will [give out] the certificates on Friday.",["present","share out","hand small","give away"],0,"Ceremonies \"present\" awards and certificates."],
+["The staff [didn't like] the new rules.",["resisted","didn't like small","were vexed with","hated kind of"],0,"\"Resisted\" describes behaviour, not just feeling."]
+);
+PROMPTS.push(
+"Explain a decision you made that was unpopular, and why it was right.",
+"Describe what success looks like for your organisation in five years.",
+"Speak for one minute without notes on the value of education.",
+"Persuade a colleague to mentor a new staff member.",
+"Explain a complicated process in your job in three simple steps."
+);
+SCEN.push(
+["Recommend whether staff should be required to complete annual training.","PREP"],
+["Describe a time you managed competing priorities.","STAR"],
+["Present the results of a parent satisfaction survey to staff.","WSW"]
+);
+REWRITES.push(
+["We are kind of thinking of maybe doing some changes to the timetable at some point.","From January, the timetable will change in two ways."],
+["Honestly speaking, I personally think this is a very, very good opportunity for us.","This is a strong opportunity, and I recommend we take it."],
+["I'm sorry, I'm not good at speaking, but I'll try to say a few words.","Thank you. I'll keep this brief and say three things."],
+["So, like I said before, as I mentioned, like I was saying earlier...","To return to my main point:"]
+);
+ACAD.passages.push(
+"Most studies measure what students know. / We measured something different: / how confident they feel / when they speak. / The results changed / how we think about assessment.",
+"I will take two minutes / to show you the context, / five minutes on the findings, / and leave the rest of our time / for your questions.",
+"Let me read you one sentence / from a student interview. / I quote: / 'For the first time, / someone asked what I think.' / That sentence / is the heart of this study."
+);
+ACAD.words.push(
+["Our findings [are important for] teacher training.",["have implications for","are big for","matter plenty for","are key small for"],0,"\"Have implications for\" is the standard academic link to practice."],
+["We [asked] 50 principals [questions].",["interviewed","asked plenty","questioned small","talked with up"],0,"Name the method: interviewed, surveyed, observed."],
+["This is [what we found out].",["the key finding","what we saw small","the thing we got","our gist"],0,"Label your finding clearly so the audience knows to listen."],
+["More research [should be done].",["is needed to confirm this","must be done plenty","should come","will be good"],0,"Say what further research would confirm or test."],
+["The study [looked at] three districts.",["examined","saw","checked small","went round"],0,"\"Examined\" is precise and formal."],
+["[I'm not sure, but] the effect may be smaller in cities.",["The evidence suggests","Maybe I think","I don't know but","Perhaps-perhaps"],0,"Hedge with evidence, not with personal uncertainty."]
+);
+ACAD.prompts.push(
+"Explain why your research question matters in one minute.",
+"Describe your research method to someone with no research background.",
+"Respond to an audience member who strongly disagrees with your conclusion.",
+"Thank your supervisors and funders at the start of a talk, briefly.",
+"Present the next steps for your research."
+);
+ACAD.scen.push(
+["Open a seminar on the role of mother tongue in early literacy.","CGC"],
+["A student asks whether your findings apply to private schools.","AAA"],
+["Propose a joint research project to a university partner.","PSB"]
+);
+ACAD.rew.push(
+["Good morning, thank you, my name is, um, and I'll be presenting about, er, my topic today.","Good morning. One in three children leaves primary school unable to read. My research asks why."],
+["So these results are, like, quite interesting, I think, maybe.","These results challenge a common assumption."],
+["I know this slide has a lot of text, just read it yourselves.","This slide has one message: early feedback works."],
+["I'm not sure if anyone has questions, but if you do, I can try to answer.","I welcome your questions."]
+);
+MEET.passages.push(
+"Let's start with the decision we need today. / Then we'll take updates. / If something can be handled by email, / we will handle it by email.",
+"I'm going to stop us there. / We have spent twenty minutes on this item. / Let's agree the next step / and move on.",
+"Thank you all. / That was a productive meeting. / You will have the minutes by tomorrow. / Our next meeting is on the fifth."
+);
+MEET.words.push(
+["Let's [start].",["get started","begin small","start off now-now","open"],0,"\"Let's get started\" is the warm, standard opener."],
+["Can we [go back to] the first point?",["return to","go back again to","reverse to","come back back to"],0,"\"Return to\" is concise; \"go back again\" is redundant."],
+["[What do you think], Hawa?",["What's your view","You think what","Say something","Your own"],0,"Inviting a named person by asking for their view includes them."],
+["I [agree with you totally].",["fully support that","agree well well","agree 100 percent small","am with you plenty"],0,"\"I fully support that\" is decisive and professional."],
+["Let's [put it to a vote].",["vote on it","make vote","do voting","vote it small"],0,"\"Let's vote on it\" is clear in any meeting culture."],
+["We'll [talk about it again] next week.",["revisit it","talk again on it","discuss about it","come back talk"],0,"\"Revisit\" in one word; never \"discuss about\"."]
+);
+MEET.prompts.push(
+"Open an emergency meeting about a safety incident.",
+"Redirect a meeting where one person is dominating.",
+"Present your department's monthly figures in two minutes.",
+"Ask for volunteers for a difficult task.",
+"End a meeting that has run over time."
+);
+MEET.scen.push(
+["Close a strategy meeting with three decisions and their owners.","DOD"],
+["Recommend moving weekly meetings online to save travel time.","PREP"],
+["A partner asks, in a meeting, why your report was late.","AAA"]
+);
+MEET.rew.push(
+["Okay, okay, people, please, can we maybe try to start now?","Good morning, everyone. Let's begin."],
+["Sorry to interrupt, I don't want to be rude, but maybe could I just...","May I come in here?"],
+["I think, maybe, we have kind of agreed, more or less?","Let me confirm: we've agreed to launch in March. Any objections?"],
+["Anything else? No? Okay, so, um, I guess that's it then.","Thank you, everyone. We'll meet again on the fifth."]
+);
+TOUGH.passages.push(
+"I value your work, / and that is why I am raising this. / The last two deadlines were missed. / I want to understand why, / and agree a plan together.",
+"I hear that you disagree. / That is fine. / We may not agree today. / But I owe you a clear decision, / and you will have it by Monday.",
+"Let me be direct. / We cannot continue the contract on these terms. / Here is what we can offer, / and here is why."
+);
+TOUGH.words.push(
+["I need to [tell you off] about the report.",["give you feedback","shout at you","talk you down","warn you small"],0,"Frame correction as feedback; it invites improvement."],
+["You [always] come late.",["have arrived late three times this month","always always","every time","all the time"],0,"Replace \"always\" and \"never\" with facts. Absolutes start arguments."],
+["We [can't do anything] about the budget.",["have limited room on the budget","can do nothing at all","are stuck","have no way"],0,"Show the limit but leave space for problem-solving."],
+["I'm [sorry for what happened].",["sorry, and I take responsibility","sorry sorry","sorry small","sorry if you feel so"],0,"A full apology names responsibility. \"Sorry if you feel...\" is not an apology."]
+);
+TOUGH.prompts.push(
+"Tell a long-serving staff member that their role is changing.",
+"Ask a senior colleague to stop undermining your decisions.",
+"Respond to a public complaint about your organisation.",
+"Ask a partner organisation to pay an overdue invoice."
+);
+TOUGH.scen.push(
+["Give feedback to a staff member whose reports are full of errors.","SBI"],
+["A donor threatens to withdraw funding unless you change your plan. Respond.","AAA"],
+["Explain to staff why a popular event is cancelled this year.","WSW"]
+);
+TOUGH.rew.push(
+["I don't want to make you feel bad, but people are kind of complaining about you.","Two colleagues have raised concerns about missed handovers. Let's talk about what's happening."],
+["Well, it's not my decision, management just decided it, so...","This was a leadership decision, and I support it. Here's why."],
+["We really, really want to keep working with you, but maybe the price is a bit high?","We want to continue working with you. To do that, we need a 12 percent reduction."]
+);
+/* Track: networking and interviews */
+FW.HVA={name:"Hook, value, ask",use:"for introductions and pitches",steps:[["Hook","One memorable line: who you are or a striking fact."],["Value","What you do and the difference it makes."],["Ask","What you want next: a call, a meeting, an introduction."]]};
+const NET={
+passages:[
+"Good evening. / I'm the academic lead at a school / that has doubled its reading scores in three years. / I'd love to hear / how your organisation approaches literacy.",
+"It was a pleasure meeting you. / I'd like to continue this conversation. / May I send you an email / to arrange a call next week?",
+"Thank you for having me. / I applied for this role / because it combines the two things I do best: / building teams / and improving learning.",
+"My greatest strength / is turning plans into results. / Last year, / I led a team of twelve / to launch a new curriculum / on time / and under budget.",
+"I'd like to introduce you to a colleague. / She runs our teacher training programme, / and I think you two / have a lot in common."
+],
+words:[
+["It was [nice to meet you].",["a pleasure to meet you","nice nice to see you","good meeting small","sweet to meet you"],0,"\"A pleasure to meet you\" is the polished standard."],
+["I [do] academic leadership at my school.",["lead","do small","work on top of","handle plenty"],0,"Use an active verb that shows responsibility: lead, direct, manage."],
+["My [weak point] is public speaking.",["development area","bad side","weakness small","problem plenty"],0,"In interviews, frame weaknesses as areas you are actively developing."],
+["I'd like to [keep in contact].",["stay in touch","keep contact small","be contacting","hold contact"],0,"\"Stay in touch\" is the natural phrase."],
+["Can you [connect me with] your director?",["introduce me to","link me to","join me with","put me with"],0,"\"Could you introduce me to...\" is polite and clear."],
+["I [have experience in] curriculum design.",["specialise in","know small about","am into","have done some some"],0,"\"Specialise in\" signals expertise."],
+["Why should we hire you? [Because I'm hardworking.]",["Because I deliver results: for example...","Because I am good","Because I need the job","Because I am very serious"],0,"Back every claim about yourself with evidence."],
+["[I'm just a teacher.]",["I lead learning for 400 students.","I am only small teacher.","I teach somehow.","I'm only a simple person."],0,"Never shrink your role. Describe your real responsibility."]
+],
+prompts:[
+"Introduce yourself in 30 seconds at a conference reception.",
+"Answer the interview question: tell me about yourself.",
+"Answer: what is your greatest achievement?",
+"Answer: why do you want this role?",
+"Start a conversation with a speaker after their talk.",
+"Follow up with someone you met yesterday, by voice note.",
+"Answer: where do you see yourself in five years?",
+"Ask an experienced leader to mentor you."
+],
+scen:[
+["Introduce yourself to a potential funder at an event.","HVA"],
+["Interview question: describe a time you led a team through change.","STAR"],
+["Pitch your school's partnership offer to a university dean in two minutes.","HVA"],
+["Interview question: describe a failure and what you learned.","STAR"],
+["An interviewer asks why you left your last role. Respond.","AAA"],
+["Introduce a colleague to a potential partner.","HVA"]
+],
+rew:[
+["Um, hi, so my name is... I'm just a teacher, nothing special really.","Hello, I'm the academic lead at a school of 600 students, and I'm passionate about literacy."],
+["I'm a hardworking, passionate, dedicated, team player.","Last year, I led twelve teachers to raise pass rates by 18 percent."],
+["Sorry to disturb you, I know you're busy, but could I maybe ask you something small?","I enjoyed your talk. Could I ask you one question about your findings?"],
+["My weakness is that I work too hard, haha.","I'm developing my public speaking. I now practise daily and present monthly to my board."],
+["I don't really know where I'll be in five years, we'll just see what happens.","In five years, I aim to lead a network of schools. This role builds the skills I need."],
+["So, yeah, it was nice, maybe we can talk again or something sometime.","I'd like to continue this conversation. May I email you to arrange a call?"],
+["I applied because I saw the advert and the salary is okay.","I applied because this role lets me scale what I've built: stronger teachers and better results."]
+]};
 const GEN={passages:PASSAGES,words:WORDS,prompts:PROMPTS,scen:SCEN,rew:REWRITES};
-const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings",tough:"Tough conversations"};
-const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:f==="tough"?TOUGH[k]:[...GEN[k],...ACAD[k],...MEET[k],...TOUGH[k]]};
+const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings",tough:"Tough conversations",net:"Networking and interviews"};
+const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:f==="tough"?TOUGH[k]:f==="net"?NET[k]:[...GEN[k],...ACAD[k],...MEET[k],...TOUGH[k],...NET[k]]};
 const STEPS=[["warm","Warm-up","Pace and pause"],["words","Sharper words","Precise vocabulary"],["filler","Filler free","60-second talk"],["structure","Structure it","Frameworks"],["rewrite","Power rewrite","Persuasion"]];
 const XP={warm:10,words:20,filler:20,structure:20,rewrite:15};
 const GOAL=85;
