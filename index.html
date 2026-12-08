@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c6b3b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Speak">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Speak With Precision</title>
+<meta name="claude:search" content="A daily speaking-practice app for professional English, built like a language-learning streak app. Each day a five-step lesson trains pacing, precise word choice, filler-free impromptu speaking, structured answers and persuasive rewrites, with focus tracks for academic presentations and meetings, live speech transcription and coaching feedback. A word bank teaches meanings, usage in context, pronunciation and commonly misused words, with look-up and spaced-repetition review. Green path of lesson nodes, streak, XP and a progress heatmap. Also called a public speaking trainer, business communication coach, vocabulary builder or fluency gym.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and exacting, like a good coach
+   IDEA a speaker's training path: a lesson track of five stations you walk each day, with a coach's scorecard
+   PICTURE the live lesson itself: the path of five nodes and the active drill card with transcript, fillers marked in red
+   COLOUR deep green band (growth), white, blue for action, red for fillers, amber for hedges
+   TYPE Archivo 800 display + Inter text
+   LAYOUT green band with title, streak, ring and path; drill card under it full width; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1410);--ink:light-dark(#0d1a13,#e7f0eb);--mut:light-dark(#4d5f55,#9fb3a8);--band:light-dark(#0c6b3b,#0d3b24);--band2:light-dark(#0a5a31,#0b3220);--blue:light-dark(#0a66c2,#5aa7ef);--red:light-dark(#d93036,#ff6b6f);--amb:light-dark(#a86400,#f0aa3c);--line:light-dark(#dbe5df,#20332a);--soft:light-dark(#eff6f2,#11211a);--card:light-dark(#ffffff,#0f1c16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-top:22px;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;justify-content:space-between}
+.top h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+.top p{margin:4px 0 0;color:#d5eadc;font-size:15px}
+.stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.stat b{font:800 22px Archivo,sans-serif}
+.stat small{display:block;font-weight:500;color:#cfe5d7;font-size:13px;line-height:1.1}
+.ring{width:58px;height:58px}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{color:#d5eadc;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap}
+nav a.on{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{padding-top:24px;padding-bottom:56px}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative;margin:4px 0 22px}
+.path:before{content:"";position:absolute;left:10%;right:10%;top:27px;height:4px;background:var(--line);border-radius:4px}
+.node{position:relative;background:none;border:0;color:var(--ink);font:600 14px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:0;min-height:44px}
+.dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:3px solid var(--line);color:var(--mut);font:800 20px Archivo,sans-serif}
+.node.done .dot{background:var(--band);border-color:var(--band);color:#fff}
+.node.cur .dot{border-color:var(--blue);color:var(--blue);background:var(--card);box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 18%,transparent)}
+.node span{text-align:center;line-height:1.2}
+@media (prefers-reduced-motion:no-preference){.node.cur .dot{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--blue) 8%,transparent)}}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.kicker{color:var(--blue);font-weight:600;font-size:14px;margin-bottom:6px}
+.card h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 18px;max-width:68ch}
+.passage{font-size:clamp(19px,2.4vw,23px);line-height:1.75;background:var(--soft);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.ps{display:inline-block;width:3px;height:1.05em;background:var(--blue);margin:0 .45em;vertical-align:-.15em;border-radius:2px}
+.prompt{font:600 clamp(20px,2.6vw,26px)/1.3 Archivo,sans-serif;background:var(--soft);border-left:5px solid var(--band);border-radius:6px 14px 14px 6px;padding:18px 20px;margin:0 0 18px;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px Inter,sans-serif;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button.go{background:var(--band);border-color:var(--band);color:#fff}
+button.rec{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.opts button{text-align:left;min-height:56px}
+.opts button.ok{background:color-mix(in srgb,var(--band) 16%,var(--card));border-color:var(--band)}
+.opts button.no{background:color-mix(in srgb,var(--red) 12%,var(--card));border-color:var(--red)}
+.sent{font-size:clamp(19px,2.4vw,23px);margin:0 0 16px}
+.sent u{text-decoration:none;background:color-mix(in srgb,var(--amb) 22%,transparent);padding:0 4px;border-radius:4px}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+textarea{width:100%;min-height:130px;font:16px/1.6 Inter,sans-serif;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical;margin:12px 0}
+.timer{font:800 clamp(30px,5vw,44px) Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--band)}
+.timer.hot{color:var(--red)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:600}
+.live:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:16px 0}
+.met{background:var(--soft);border-radius:12px;padding:12px 14px}
+.met b{display:block;font:800 28px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.met small{color:var(--mut);font-size:13px}
+.hl{line-height:1.8;background:var(--soft);border-radius:12px;padding:14px 16px}
+mark.f{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-bottom:2px solid var(--red);padding:0 2px}
+mark.h{background:color-mix(in srgb,var(--amb) 22%,transparent);color:inherit;border-bottom:2px solid var(--amb);padding:0 2px}
+.legend{font-size:13px;color:var(--mut);margin:6px 0 0}
+.fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px;margin:0 0 16px}
+.fw div{border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.fw b{display:block;font-family:Archivo,sans-serif}
+.fw small{color:var(--mut);font-size:13px;line-height:1.35;display:block}
+.fw label{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:6px;cursor:pointer}
+.coach{border:2px solid var(--blue);border-radius:16px;padding:18px;margin:18px 0}
+.coach h3{font-size:20px;margin-bottom:10px}
+.bars{display:grid;gap:8px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--band)}
+.fix{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.fix s{color:var(--red)}
+.fix ins{text-decoration:none;color:var(--band);font-weight:600}
+.done-box{text-align:center;padding:24px 10px}
+.done-box h2{font-size:clamp(28px,4vw,40px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{border-radius:3px;background:var(--line)}
+.heat i.l1{background:color-mix(in srgb,var(--band) 40%,var(--line))}
+.heat i.l2{background:color-mix(in srgb,var(--band) 70%,var(--line))}
+.heat i.l3{background:var(--band)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.tk h3{font-size:20px;margin:0 0 8px}
+.tk ul{margin:0;padding-left:20px}
+.tk li{margin:4px 0}
+.tk .card{padding:20px}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pr button{text-align:left;min-height:84px;display:block}
+.pr button small{display:block;color:var(--mut);font-weight:500;font-size:14px}
+.muted{color:var(--mut);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.seg button,.chips button{border-radius:999px;min-height:44px;padding:8px 16px;font-size:15px}
+.seg button.on,.chips button.on{background:var(--band);border-color:var(--band);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.look{display:flex;gap:10px;flex-wrap:wrap}
+.look input{flex:1 1 220px;font:16px Inter,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.look input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.wc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.wc h3{font-size:24px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.wc h3 small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.wc .say{color:var(--blue);font-weight:600;font-size:14px}
+.wc p{margin:8px 0}
+.wc .ex{border-left:3px solid var(--band);padding-left:12px;margin:6px 0;font-style:italic}
+.wc .tip{background:color-mix(in srgb,var(--amb) 14%,var(--card));border-radius:10px;padding:10px 12px;font-size:15px}
+.wlist details{border-top:1px solid var(--line)}
+.wlist summary{cursor:pointer;padding:12px 4px;min-height:44px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wlist summary b{font:800 18px Archivo,sans-serif}
+.wlist summary span{color:var(--mut);font-size:15px}
+.wlist details[open]>.wc{margin:0 0 12px}
+.flash{text-align:center;padding:20px 10px}
+.flash h2{font-size:clamp(34px,6vw,52px)}
+.flash .wc{text-align:left;margin:16px auto 0;max-width:640px}
+.hide{display:none!important}
+@media(max-width:600px){.path:before{top:21px}.dot{width:44px;height:44px;font-size:16px}.node{font-size:12px}.opts{grid-template-columns:minmax(0,1fr)}.stats{gap:12px}.ring{width:48px;height:48px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.2em}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Speak With Precision</h1>
+        <p>Offline edition. Ten minutes a day, no fillers. <span id="offl" class="hide">· You're offline: lessons still work.</span></p>
+      </div>
+      <div class="stats">
+        <div class="stat"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1c2 6 10 9 10 17a10 10 0 0 1-20 0c0-5 3-7 4-11 1 3 2 4 4 5-1-4 0-8 2-11z" fill="#ffb02e"/><path d="M13 14c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-4 3-6 0 1 1 2 2 2z" fill="#ffe08a"/></svg><div><b id="sStreak">0</b><small>day streak</small></div></div>
+        <div class="stat"><div><b id="sXp">0</b><small id="sLvl">Foundation</small></div></div>
+        <button id="inst" class="hide" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">Install as app</button>
+        <div class="stat"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/><circle id="ringArc" cx="30" cy="30" r="25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" transform="rotate(-90 30 30)"/></svg><div><b id="sToday">0</b><small>of 85 XP today</small></div></div>
+      </div>
+    </div>
+    <nav id="nav"><a href="#today">Today's lesson</a><a href="#practice">Extra practice</a><a href="#words">Word bank</a><a href="#progress">Progress</a><a href="#toolkit">Toolkit</a></nav>
+  </div>
+</header>
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<script>
+{
+/* ---------- Content ---------- */
+const PASSAGES=[
+"Good morning, everyone. / Our goal this term is simple. / Every student should leave this building / able to read, / reason, / and write with confidence. / Today I will share three changes / that move us toward that goal.",
+"The data is clear. / Attendance rose by twelve percent / after we introduced morning mentoring. / That is not luck. / That is design. / I propose we extend the programme / to every year group / by January.",
+"Thank you for your question. / The short answer is yes. / The longer answer / is that it depends on funding, / staffing, / and timing. / Let me take each of those in turn.",
+"Leadership is not about having every answer. / It is about asking the right questions, / listening carefully, / and then making a decision / that you are willing to explain.",
+"I want to be precise about what we agreed. / First, / the report is due on Friday. / Second, / each department submits one page. / Third, / I will circulate the final version / on Monday morning.",
+"We have a choice to make. / We can keep the current system / and accept the same results, / or we can invest now, / train our staff, / and lead the region within two years. / I recommend the second path.",
+"Before we begin, / let me set the context. / Over the past year, / we have grown from four hundred / to six hundred students. / Our systems were built for a smaller school. / Today, / we decide how to catch up.",
+"Clarity is a form of respect. / When you speak clearly, / you save your listener's time, / you earn their trust, / and you make it easy / for them to say yes."
+];
+/* Word swaps: sentence with [weak phrase], options, answer index, why */
+const WORDS=[
+["We need to [look into] why enrolment dropped this term.",["investigate","see","check out","watch"],0,"\"Investigate\" signals a deliberate, formal inquiry."],
+["The new timetable had [a big effect] on attendance.",["a measurable impact","a big effect","a lot of effect","a huge thing"],0,"\"Measurable\" tells the listener you have evidence."],
+["We should [get rid of] the outdated policy.",["retire","throw","stop doing","get away"],0,"\"Retire\" or \"abolish\" sound decisive and professional."],
+["I want to [talk about] the budget first.",["address","say things on","chat about","go over a bit"],0,"\"Address\" is direct and formal."],
+["The results were [really good].",["outstanding","very very good","super nice","quite okay"],0,"One strong adjective beats an intensifier plus a weak one."],
+["Can you [give me] the figures by Friday?",["send me","pass me some","throw me","get me something on"],0,"Specific verbs remove ambiguity."],
+["We [came up with] a new assessment plan.",["developed","made up","thought of kind of","put"],0,"\"Developed\" suggests a careful process."],
+["The teachers were [not happy] with the change.",["dissatisfied","not very okay","sad-ish","upset a bit"],0,"Name the precise state rather than negating a weak word."],
+["This plan will [help] students [a lot].",["significantly benefit","help a lot","do good for","be nice for"],0,"Replace verb + vague amount with one exact phrase."],
+["Let's [think about] hiring two more tutors.",["consider","think a bit on","maybe ponder","look"],0,"\"Consider\" is the professional default."],
+["We need to [make] the process [better].",["streamline","make more good","fix up","sort out a bit"],0,"\"Streamline\" says how it gets better: fewer steps."],
+["The meeting [went on for too long].",["overran","went long-long","lasted a lot","was too much"],0,"One verb replaces five words."],
+["There are [a lot of] reasons for this.",["several","plenty plenty","a bunch of","lots and lots of"],0,"\"Several\" or a number (\"three\") is more precise."],
+["I [kind of] disagree with that.",["respectfully","sort of","maybe","a little bit"],0,"Disagree cleanly: \"I respectfully disagree, because...\""],
+["The board [said yes to] our proposal.",["approved","agreed for","okayed kind of","went with maybe"],0,"Use the institutional verb: approved, endorsed, ratified."],
+["Our scores [went down] last year.",["declined","went low","dropped down","came lower"],0,"\"Declined by 6%\" is precise; add the number."],
+["We will [keep an eye on] progress.",["monitor","look at sometimes","watch over a bit","follow small"],0,"\"Monitor\" implies a system, not a feeling."],
+["The new system is [easier to use].",["more intuitive","more easy","less hard","simpler-ish"],0,"\"Intuitive\" is the precise word for ease of use."],
+["Please [let me know] your decision.",["confirm","tell me something on","update me maybe","say"],0,"\"Confirm\" asks for a clear yes or no."],
+["We [have to] act now.",["must","kind of need to","should maybe","have got to sort of"],0,"\"Must\" carries urgency without extra words."],
+["The staff [showed] strong commitment.",["demonstrated","did show","put","made"],0,"\"Demonstrated\" implies evidence was observed."],
+["This is [very important].",["critical","very very important","important a lot","super key"],0,"\"Critical\" or \"essential\" removes the need for \"very\"."],
+["We [found out] that students prefer group work.",["discovered","got to know","saw that maybe","came to see"],0,"\"Discovered\" or \"found\" is cleaner."],
+["The plan [has some problems].",["has two weaknesses","is a bit off","is not so fine","has stuff wrong"],0,"Count and name the problems: precision earns trust."],
+["I [want to] thank the committee.",["would like to","wanna","am wanting to","want to just"],0,"\"I would like to\" is the formal register for thanks."],
+["We [put in] a lot of effort.",["invested","put","gave plenty","did a lot of"],0,"\"Invested\" frames effort as value."],
+["The policy [starts] on Monday.",["takes effect","begins to start","kicks in kind of","is starting off"],0,"\"Takes effect\" is the standard phrase for policies."],
+["Let me [go over] the main points again.",["summarise","run through quickly-quickly","say again","repeat over"],0,"\"Summarise\" promises brevity."],
+["We [are trying to] reduce costs.",["aim to","are trying to maybe","want to try","attempt to sort of"],0,"\"Aim to\" sounds intentional; \"trying\" sounds uncertain."],
+["Her idea is [good but has issues].",["promising but needs refinement","nice but bad","okay-ish","good and bad"],0,"Balanced feedback in precise terms."]
+];
+const PROMPTS=[
+"Your board asks: why should we fund your department next year?",
+"Explain to a new teacher why lesson planning matters.",
+"Describe the biggest challenge facing your institution and one solution.",
+"Introduce yourself to a room of potential partners.",
+"A parent complains about a grade. Respond calmly and clearly.",
+"Argue for or against online learning for secondary students.",
+"Summarise a recent decision you made and why you made it.",
+"Persuade your team to adopt a new reporting tool.",
+"Explain what good leadership means to you.",
+"Give a status update on a project that is behind schedule.",
+"Tell a funder what success will look like in one year.",
+"Respond to a colleague who says your plan is too expensive.",
+"Explain a complex idea from your field to a ten-year-old.",
+"Open a staff meeting and set the agenda.",
+"Describe a mistake you made and what you learned.",
+"Recommend one change that would improve student outcomes.",
+"Thank a team for a difficult term, and set the next goal.",
+"Explain why deadlines matter to a group of students.",
+"Pitch a partnership with a local business.",
+"Close a meeting: summarise decisions and next steps."
+];
+const FW={
+PREP:{name:"PREP",use:"for opinions and recommendations",steps:[["Point","State your position in one sentence."],["Reason","Give the main reason."],["Example","Prove it with a fact, number or story."],["Point","Restate the position as a call to act."]]},
+STAR:{name:"STAR",use:"for interview and experience questions",steps:[["Situation","Set the scene briefly."],["Task","What you were responsible for."],["Action","What you did, in the first person."],["Result","The outcome, with a number if possible."]]},
+WSW:{name:"What, so what, now what",use:"for reports and updates",steps:[["What","The fact or result."],["So what","Why it matters to this audience."],["Now what","The action you propose."]]},
+PSB:{name:"Problem, solution, benefit",use:"for pitches and proposals",steps:[["Problem","The pain, made concrete."],["Solution","Your proposal, simply."],["Benefit","What they gain, measured."]]},
+CGC:{name:"Context, gap, contribution",use:"for opening an academic talk",steps:[["Context","What is already known, in one or two sentences."],["Gap","What is missing or unresolved."],["Contribution","What your work adds, and your plan for the talk."]]},
+AAA:{name:"Acknowledge, answer, advance",use:"for hard questions in talks and meetings",steps:[["Acknowledge","Thank or validate the question, briefly."],["Answer","Give the direct answer first, then one piece of evidence."],["Advance","Bridge back to your main message."]]},
+DOD:{name:"Decision, owner, deadline",use:"for closing a meeting",steps:[["Decision","State each decision in one sentence."],["Owner","Name one person per action."],["Deadline","Give a date, not \"soon\"."]]}
+};
+const SCEN=[
+["In a staff meeting, recommend whether end-of-term exams should be replaced with coursework.","PREP"],
+["In an interview, describe a time you resolved a conflict between colleagues.","STAR"],
+["Report to the academic board that this term's pass rate fell by 8%.","WSW"],
+["Pitch a mentorship programme for first-year teachers to a funder.","PSB"],
+["Recommend whether your organisation should allow remote work two days a week.","PREP"],
+["Describe a time you led a project under a tight deadline.","STAR"],
+["Update your director: the new admissions system launched, but two departments are not using it.","WSW"],
+["Propose a digital library to a school board with a limited budget.","PSB"],
+["Advise a colleague whether to accept a promotion that adds administrative work.","PREP"],
+["Describe a time you had to deliver bad news to a team.","STAR"],
+["Brief partners that student satisfaction rose from 64% to 81% this year.","WSW"],
+["Pitch a staff training day on assessment to your principal.","PSB"]
+];
+const REWRITES=[
+["I think maybe we could possibly consider extending the deadline a little bit.","I recommend we extend the deadline by one week."],
+["Sorry to bother you, but I just wanted to ask if you had any time to look at my proposal?","Could you review my proposal by Thursday? I need your decision to finalise the budget."],
+["The results were kind of not as good as we hoped, basically.","The results fell short of our target by 12 percent."],
+["We will try to make sure that things get better in the department.","By March, we will cut response times in the department from five days to two."],
+["I'm not an expert, but I feel like the curriculum needs some changes.","The curriculum needs three changes, and here is the evidence."],
+["So, um, the reason why I called this meeting is because we have to talk about the budget.","I called this meeting to decide one thing: next year's budget."],
+["It would be nice if everyone could maybe try to come on time.","Meetings start at nine. Please be seated by then."],
+["I guess what I'm trying to say is that we need more staff.","We need two more staff members to meet demand."],
+["Hopefully the new system will kind of help us save some money.","The new system will save us an estimated 40,000 a year."],
+["There are a lot of different reasons why this is a good idea, I think.","This idea works for three reasons."],
+["Just a quick question, if that's okay, about the report thing.","I have one question about the quarterly report."],
+["We were sort of thinking that maybe the partnership could be good for both of us.","This partnership gives you access to our graduates and gives us industry placements."],
+["I don't know if this makes sense, but students seem to learn better in groups.","Students learn better in groups. Our trial showed a 15 percent gain."],
+["Actually, basically, the main thing is that the project is a bit late.","The project is two weeks behind schedule. Here is the recovery plan."],
+["You know, I really feel very strongly that this is very important.","This is critical, and I will explain why."],
+["If it's not too much trouble, could somebody perhaps send me the data?","Amara, please send me the enrolment data by noon."]
+];
+/* Track: academic presentations */
+const ACAD={
+passages:[
+"Thank you, Chair. / My talk today addresses one question: / why do capable students disengage in their second year? / I will present our method, / three key findings, / and what they mean for policy.",
+"This slide shows the core result. / Look at the gap between the two lines. / Before the intervention, / it was eighteen points. / After one term, / it closed to six.",
+"Let me be clear about the limits of this study. / Our sample was small, / and from one region. / So these findings suggest a pattern; / they do not prove it.",
+"Existing research tells us what works in large, well-funded schools. / It tells us very little about rural schools. / That is the gap / this study begins to fill.",
+"In summary, / three points. / First, / feedback must be timely. / Second, / it must be specific. / Third, / students must act on it. / Thank you. / I welcome your questions.",
+"That is an excellent question. / The short answer is that we controlled for household income. / The longer answer / is in section four of the paper, / and I am happy to discuss it afterwards.",
+"Good afternoon. / I want to begin with one number: / forty percent. / That is the share of first-year students / who never speak in a seminar. / Today I will show you / why that matters, / and what we can do about it."
+],
+words:[
+["Our study [shows] that mentoring improves retention.",["suggests","proves totally","says","tells"],0,"Calibrate your verb to your evidence: suggests, indicates, demonstrates. Overclaiming invites attack."],
+["We [looked at] 240 student records.",["analysed","saw","checked out","went through"],0,"\"Analysed\" names the method."],
+["The results [are kind of the same as] earlier studies.",["are consistent with","are like same as","copy","match a bit"],0,"\"Consistent with\" is the standard phrase for agreement with prior work."],
+["[Not many people have studied] rural schools.",["Research on rural schools remains limited","Nobody looked at","There is small studies about","Not plenty people know"],0,"Name the gap directly; it frames your contribution."],
+["This slide [is about] our method.",["outlines","talks about kind of","is on","has"],0,"Slides outline, illustrate or summarise."],
+["The difference between the groups was [big].",["statistically significant","very big","huge-huge","a lot"],0,"\"Significant\" has a technical meaning: use it with your test result, otherwise say \"substantial\"."],
+["[To finish], I will suggest three directions for research.",["In conclusion","To end things","So finally like","Lastly-lastly"],0,"A clear concluding signpost tells the audience to listen closely."],
+["We [picked] these schools [because they were close].",["used a convenience sample of","picked easily","took","grabbed"],0,"Name the sampling method honestly; examiners respect it."],
+["[As you can see maybe], attendance rose sharply.",["As this chart shows","You can see maybe","So, look","Like you see"],0,"Point the audience to the evidence with confidence."],
+["Our work [adds something to] the literature on assessment.",["contributes to","puts on top of","gives small to","joins"],0,"\"Contributes to\" is how researchers state their value."]
+],
+prompts:[
+"Open your conference presentation: state your research question, then preview your talk.",
+"Explain the main finding of your latest project to a non-specialist audience.",
+"Present the limitations of your study honestly, without undermining it.",
+"A panel member says your sample is too small. Respond.",
+"Introduce a keynote speaker at your institution.",
+"Walk the audience through one chart or table from your work.",
+"Close your presentation: summarise, state your contribution, invite questions.",
+"Defend one recommendation from your thesis or report to an examiner.",
+"Explain why your research matters to policymakers in your country."
+],
+scen:[
+["Open your conference talk on improving literacy in rural schools.","CGC"],
+["A professor asks why your findings matter beyond your own institution.","AAA"],
+["Present a research proposal to your faculty's funding committee.","PSB"],
+["Summarise your study's key finding for a policy audience.","WSW"],
+["An examiner asks why you did not use a larger sample.","AAA"],
+["Introduce the research gap your new project addresses.","CGC"],
+["Recommend to an academic board whether to adopt peer review for all assessments.","PREP"]
+],
+rew:[
+["So, um, today I'm going to kind of talk about my research, which is about students.","Today I will answer one question: why do second-year students disengage?"],
+["This slide is a bit busy, sorry, but basically it shows some results.","This chart shows one result: attendance rose 12 percent after mentoring."],
+["Our study proves that the new method is the best one.","Our findings suggest the new method outperforms the current one in this context."],
+["I'm not sure if this is right, but maybe the data kind of says that.","The data indicates a clear trend, with one caveat I'll address."],
+["I think that's all I have, so yeah, any questions I guess?","To summarise: three findings, one recommendation. I welcome your questions."],
+["That's a really good question, um, I don't really know, sorry.","That's an important question. I don't have that data yet; it is the focus of our next phase."],
+["There's a lot of stuff in the literature about this, like, many studies.","Over twenty studies examine this question, but few in West African contexts."]
+]};
+/* Track: meetings */
+const MEET={
+passages:[
+"Good morning, everyone. / Thank you for being on time. / We have forty-five minutes / and three decisions to make. / Let's begin with the budget.",
+"Let me pause us here. / We have heard two strong views. / Before we go further, / I want to hear from those / who have not spoken yet.",
+"To close, / here is what we agreed. / Fatmata owns the timetable, / due Friday. / Ibrahim drafts the parent letter, / due Wednesday. / We meet again in two weeks.",
+"I hear your concern, / and it is a fair one. / Here is how we will address it. / We will run a four-week pilot, / review the results together, / and then decide.",
+"I'd like to come in on that point. / I agree with the goal. / My concern is the timeline. / Could we move the launch / to the start of next term?",
+"Let's park that question for now. / It matters, / but it is not today's decision. / I will set up a separate meeting / and send an invitation this afternoon."
+],
+words:[
+["Let's [talk about] item two.",["move to","talk small on","go chat on","see"],0,"A chair moves the agenda: \"Let's move to item two.\""],
+["Can we [decide] on the budget today?",["reach a decision","make some thinking","finish talk","decide maybe"],0,"\"Reach a decision\" frames the purpose of the meeting."],
+["I [don't agree] with that approach.",["see it differently","don't like","am against-ish","say no to"],0,"\"I see it differently\" disagrees without attacking the person."],
+["Who will [do] this action?",["own","make","handle a bit","touch"],0,"Every action needs an owner: \"Who will own this?\""],
+["I think we're [going off topic].",["drifting from the agenda","talking other things","getting lost","going round and round"],0,"Name the drift neutrally, then steer back."],
+["Let's [talk about it later].",["take that offline","leave it","not now please","forget it"],0,"\"Take that offline\" or \"park that\" keeps the meeting moving."],
+["Could you [say more] about the risks?",["elaborate","talk extra","speak more more","explain plenty"],0,"\"Could you elaborate?\" invites detail politely."],
+["[In short], we agreed to delay the launch.",["To summarise","Basically","So like","Anyway"],0,"Summaries signal decisions; fillers blur them."],
+["[Sorry, can I just say], I have a concern.",["If I may come in here","Sorry sorry, small thing","Can I maybe just","Excuse, please"],0,"Interrupt with a polite, confident bridge, never an apology."],
+["We need everyone to [agree with] the plan.",["commit to","say yes small to","be okay with","like"],0,"\"Commit to\" asks for action, not just agreement."]
+],
+prompts:[
+"Open a department meeting: welcome, purpose, agenda and time.",
+"Two colleagues are arguing. Intervene and refocus the meeting.",
+"Interrupt politely to make your point in a senior leadership meeting.",
+"Close the meeting: decisions, owners and deadlines.",
+"Give a two-minute update in a weekly management meeting.",
+"Say no to a request in a meeting without damaging the relationship.",
+"Invite a quiet colleague to contribute.",
+"Respond when someone challenges your figures in a meeting.",
+"Ask your team for ideas to fix a recurring problem."
+],
+scen:[
+["Close a curriculum review meeting where three actions were agreed.","DOD"],
+["In a leadership meeting, recommend postponing the new grading system.","PREP"],
+["A board member asks a hostile question about falling enrolment.","AAA"],
+["Brief your team in a meeting that the inspection is next month.","WSW"],
+["Wrap up a partnership meeting with a local NGO.","DOD"],
+["Propose that all staff meetings last no more than 45 minutes.","PSB"],
+["A senior colleague dismisses your proposal in front of the team. Respond.","AAA"]
+],
+rew:[
+["Okay, so, um, I guess we can start now if everyone is here?","Good morning. Let's begin. We have three decisions to make in forty-five minutes."],
+["Sorry, can I just maybe say something quickly, if that's okay?","I'd like to add one point here."],
+["So I think we sort of agreed on some things, and people will do them.","We agreed on two actions: Mariama owns the report by Friday, and I will brief the board on Monday."],
+["We've been talking about this for a long time, maybe we should, you know, move on?","Let's park this and move to item three. I'll schedule a separate discussion."],
+["I don't really agree, but maybe it's just me.","I see it differently, and here is why."],
+["Can somebody maybe look at the problem with the timetable at some point?","Kadiatu, could you review the timetable clash and report back by Thursday?"],
+["Does anybody have anything else they maybe want to say, or...?","Before we close: is there anything that must be decided today?"]
+]};
+const GEN={passages:PASSAGES,words:WORDS,prompts:PROMPTS,scen:SCEN,rew:REWRITES};
+const TRACKS={mix:"Mixed",gen:"General",acad:"Academic presentations",meet:"Meetings"};
+const pool=k=>{const f=S.focus||"mix";return f==="gen"?GEN[k]:f==="acad"?ACAD[k]:f==="meet"?MEET[k]:[...GEN[k],...ACAD[k],...MEET[k]]};
+const STEPS=[["warm","Warm-up","Pace and pause"],["words","Sharper words","Precise vocabulary"],["filler","Filler free","60-second talk"],["structure","Structure it","Frameworks"],["rewrite","Power rewrite","Persuasion"]];
+const XP={warm:10,words:20,filler:20,structure:20,rewrite:15};
+const GOAL=85;
+const LEVELS=[[0,"Foundation"],[300,"Clear speaker"],[800,"Precise speaker"],[1600,"Persuasive speaker"],[3000,"Commanding speaker"],[5000,"Master communicator"]];
+const FILLERS=["um","umm","uh","uhh","er","erm","ah","hmm","like","you know","i mean","basically","actually","literally","kind of","sort of","so yeah","you see","okay so"];
+const HEDGES=["i think","i feel","i guess","maybe","perhaps","possibly","just","a little bit","hopefully","i'm not sure","i don't know if","sorry","a bit","try to","kind of","sort of"];
+
+/* ---------- Word bank: [word, part of speech, say it, meaning, examples, goes with, watch out, category] ---------- */
+const BANK=[
+["articulate","verb / adjective","ar-TIK-yuh-layt (verb), ar-TIK-yuh-lit (adj.)","To express an idea clearly in words; as an adjective, able to speak clearly and well.",["She articulated the vision in three sentences.","We need to articulate why this programme matters to funders."],"articulate a vision, articulate a concern, clearly articulated","The verb ends \"-late\"; the adjective ends \"-lit\". Avoid praising someone as \"articulate\" in a surprised tone: it can sound patronising.","Precision"],
+["concise","adjective","kun-SICE","Giving a lot of information clearly in few words.",["Please keep your update concise: two minutes.","A concise abstract wins the reviewer's attention."],"concise summary, concise answer, clear and concise","\"Concise\" is praise; \"short\" is neutral; \"brief\" refers to time.","Precision"],
+["succinct","adjective","suk-SINKT","Expressed clearly and briefly, with no wasted words.",["Her succinct reply ended the debate.","Give me a succinct answer: yes or no, and why."],"succinct summary, succinct explanation","Pronounce both c's: suk-SINKT, not su-SINKT.","Precision"],
+["nuance","noun","NYOO-ahns","A small, subtle difference in meaning, feeling or opinion.",["The data hides an important nuance: rural schools improved faster.","Policy debates often lose nuance."],"subtle nuance, add nuance, lose nuance, nuanced view","\"Nuanced\" (adjective) is a strong academic compliment: \"a nuanced argument\".","Precision"],
+["explicit","adjective","ik-SPLIS-it","Stated clearly and in detail, leaving no room for confusion.",["Make the deadline explicit in the email.","The policy is explicit about attendance."],"explicit instructions, make explicit, explicitly state","Opposite: implicit (suggested but not stated).","Precision"],
+["substantiate","verb","sub-STAN-shee-ayt","To provide evidence that proves a claim is true.",["Can you substantiate that figure?","The report substantiates our concerns about staffing."],"substantiate a claim, substantiate an allegation","Formal. In meetings, \"back up\" is a friendlier alternative: \"Can you back that up?\"","Precision"],
+["quantify","verb","KWON-ti-fy","To express something as a number or amount.",["Can we quantify the impact on enrolment?","It is hard to quantify morale, but we can survey it."],"quantify the impact, quantify the risk, difficult to quantify","Leaders who quantify sound credible: \"a lot better\" becomes \"18 percent better\".","Precision"],
+["compelling","adjective","kum-PEL-ing","So convincing or interesting that you must pay attention or agree.",["She made a compelling case for more tutors.","The evidence is compelling."],"compelling case, compelling evidence, compelling argument","Stronger than \"good\" or \"convincing\". Use it for arguments and evidence, not for people.","Persuasion"],
+["advocate","verb / noun","AD-vuh-kayt (verb), AD-vuh-kit (noun)","To publicly support or recommend an idea; a person who does this.",["I advocate a phased roll-out.","She is a strong advocate for girls' education."],"advocate for (noun), strong advocate","As a verb, no \"for\" is needed: \"I advocate a change\", though \"advocate for\" is common in American English.","Persuasion"],
+["mitigate","verb","MIT-i-gayt","To make something bad less severe or harmful.",["We can mitigate the risk with a pilot.","Training will mitigate the impact of the new system."],"mitigate risk, mitigate the impact, mitigating factors","Do not confuse with \"militate\" (to be a strong factor against something).","Persuasion"],
+["rationale","noun","rash-uh-NAHL","The reasons that explain a decision or belief.",["Let me explain the rationale for this change.","The proposal lacks a clear rationale."],"the rationale for, clear rationale, underlying rationale","Pronounce the end like \"pal\", not \"rational\".","Persuasion"],
+["imperative","adjective / noun","im-PER-uh-tiv","Extremely important and urgent; something that must be done.",["It is imperative that we submit by Friday.","Quality teaching is a moral imperative."],"it is imperative that, moral imperative, strategic imperative","Use sparingly: if everything is imperative, nothing is.","Persuasion"],
+["viable","adjective","VY-uh-bul","Able to work successfully; practical.",["Is the plan financially viable?","We need a viable alternative before we cancel the contract."],"viable option, viable alternative, commercially viable","A precise replacement for \"possible\" or \"workable\".","Persuasion"],
+["endorse","verb","in-DORSE","To publicly approve or support.",["The board endorsed the proposal.","I fully endorse Mariama's recommendation."],"endorse a proposal, fully endorse, endorsement","Institutional and confident. Stronger than \"agree with\".","Persuasion"],
+["hypothesis","noun","hy-POTH-uh-sis (plural: hypotheses, hy-POTH-uh-seez)","A proposed explanation that can be tested by research.",["Our hypothesis was that mentoring reduces drop-out.","The data supports the hypothesis."],"test a hypothesis, the hypothesis that, support/reject a hypothesis","Data supports or fails to support a hypothesis; it does not \"prove\" it.","Academic"],
+["empirical","adjective","em-PIR-i-kul","Based on observation or experiment rather than theory.",["We need empirical evidence, not opinion.","This is an empirical study of 12 schools."],"empirical evidence, empirical study, empirically tested","Stress on the second syllable: em-PIR.","Academic"],
+["methodology","noun","meth-uh-DOL-uh-jee","The system of methods used in a study, and the reasoning behind them.",["Let me briefly outline our methodology.","Reviewers questioned the methodology."],"research methodology, robust methodology","\"Method\" is what you did; \"methodology\" is the overall approach and why.","Academic"],
+["synthesise","verb","SIN-thuh-size","To combine ideas or findings into a coherent whole.",["This review synthesises 30 studies.","Let me synthesise what we've heard today."],"synthesise findings, synthesise evidence","Great for meetings too: \"Let me synthesise the discussion.\"","Academic"],
+["corroborate","verb","kuh-ROB-uh-rayt","To confirm or support with additional evidence.",["Interviews corroborated the survey results.","Can anyone corroborate this account?"],"corroborate findings, corroborating evidence","Use when a second source agrees with the first.","Academic"],
+["caveat","noun","KAV-ee-at","A warning or condition that limits a statement.",["One caveat: the sample was small.","I'd add a caveat to that recommendation."],"one caveat, with the caveat that, important caveat","A confident way to admit limits without sounding weak.","Academic"],
+["rigorous","adjective","RIG-er-us","Extremely thorough, careful and accurate.",["The study used a rigorous design.","We need a more rigorous review process."],"rigorous analysis, rigorous standards, methodologically rigorous","Academic praise. In speech, keep the g hard: RIG.","Academic"],
+["salient","adjective","SAY-lee-ent","Most noticeable or important.",["Let me highlight the salient points.","The most salient finding concerns attendance."],"salient point, salient feature","An elegant alternative to \"main\" or \"key\"—don't overuse it.","Academic"],
+["consensus","noun","kun-SEN-sus","General agreement among a group.",["We reached consensus on the timetable.","There is no consensus yet."],"reach consensus, build consensus, broad consensus","\"General consensus\" is redundant. Spelled with an s in the middle: consensus, not concensus.","Meetings"],
+["delegate","verb / noun","DEL-i-gayt (verb), DEL-i-git (noun)","To give a task or responsibility to someone else; a representative at a conference.",["I will delegate the report to Musa.","Delegates from six countries attended."],"delegate a task, delegate to, conference delegate","Delegating well means naming the task, the outcome and the deadline.","Meetings"],
+["prioritise","verb","pry-OR-i-tize","To decide which tasks are most important and deal with them first.",["We must prioritise the inspection.","Let's prioritise these three actions."],"prioritise tasks, top priority, clearly prioritised","\"Let's prioritise\" sounds decisive; \"everything is important\" sounds overwhelmed.","Meetings"],
+["stakeholder","noun","STAYK-hohl-der","A person or group with an interest in a decision or organisation.",["We consulted every stakeholder, including parents.","Key stakeholders will review the draft."],"key stakeholders, stakeholder engagement, consult stakeholders","Be specific when you can: \"parents and teachers\" is clearer than \"stakeholders\".","Meetings"],
+["facilitate","verb","fuh-SIL-i-tayt","To make a process easier or help it happen; to lead a discussion neutrally.",["I will facilitate today's workshop.","The new portal facilitates communication with parents."],"facilitate a discussion, facilitate learning, facilitator","Things facilitate processes; people \"help\" people. \"Facilitate the students\" sounds wrong.","Meetings"],
+["escalate","verb","ES-kuh-layt","To pass a problem to a higher authority, or to make something more intense.",["If it isn't resolved by Friday, I'll escalate it.","We don't want the conflict to escalate."],"escalate an issue, escalate to management","Say who you escalate to: \"escalate to the principal\".","Meetings"],
+["align","verb","uh-LINE","To agree, or to bring plans into agreement.",["Let's align on the next steps.","The budget must align with our priorities."],"align with, align on, aligned priorities","\"Align on\" = agree on. Useful, but don't use it in every sentence.","Meetings"],
+["revert","verb","ri-VURT","To return to a previous state or practice. Internationally, it does NOT mean \"reply\".",["We reverted to the old timetable.","Please reply by Friday. (Not: \"Please revert by Friday.\")"],"revert to, revert back (redundant)","Common in West African and South Asian English: \"I will revert to you\" meaning \"reply\". International listeners may be confused. Say \"I will get back to you\".","Often misused"],
+["severally","adverb","SEV-ruh-lee","Separately or individually (a legal/formal word). It does NOT mean \"several times\".",["The partners are jointly and severally liable.","I have told him many times. (Not: \"I have told him severally.\")"],"jointly and severally","Using \"severally\" for \"several times\" is common locally but unclear abroad. Say \"repeatedly\" or \"several times\".","Often misused"],
+["discuss","verb","dis-KUS","To talk about something. It takes a direct object, with no \"about\".",["Let's discuss the budget.","We discussed the proposal at length."],"discuss a matter, discuss with someone","Say \"discuss the budget\", not \"discuss about the budget\". But \"a discussion about\" is correct.","Often misused"],
+["emphasise","verb","EM-fuh-size","To give special importance to something. No \"on\" after the verb.",["I want to emphasise one point.","The report emphasises early intervention."],"emphasise the need, strongly emphasise","\"Emphasise the point\", not \"emphasise on the point\". The noun takes \"on\": \"an emphasis on quality\".","Often misused"],
+["cope with","phrasal verb","KOHP with","To deal successfully with something difficult.",["Teachers are coping with larger classes.","How will we cope with the new demand?"],"cope with pressure, cope with change","Say \"cope with\", not \"cope up with\".","Often misused"],
+["request","verb / noun","ri-KWEST","To ask for something formally.",["I request your approval. / I made a request for funding."],"request approval, make a request for, on request","As a verb, no \"for\": \"I request funding\". As a noun, use \"for\": \"a request for funding\".","Often misused"],
+["in the long run","phrase","in thuh LONG run","Over a long period of time; eventually.",["In the long run, training saves money.","This will pay off in the long run."],"in the long run, in the short term","Say \"in the long run\", not \"on the long run\".","Often misused"],
+["advice / advise","noun / verb","ad-VICE (noun), ad-VIZE (verb)","Advice is the recommendation (noun); advise is the act of giving it (verb).",["Thank you for your advice.","I advise you to submit early."],"give advice, a piece of advice, advise someone to","\"Advice\" is uncountable: \"some advice\", never \"advices\".","Often misused"],
+["affect / effect","verb / noun","uh-FEKT / ih-FEKT","Affect is usually the verb (to influence); effect is usually the noun (the result).",["The strike affected attendance.","The strike had a serious effect on attendance."],"affect results, have an effect on, take effect","Memory trick: Action = Affect, End result = Effect.","Often misused"],
+["fewer / less","adjective","FEW-er / LESS","Fewer for things you can count; less for things you cannot.",["Fewer students failed this year.","We spent less money and less time."],"fewer people, less pressure","\"Less students\" is a common slip in formal speech. Use \"fewer students\".","Often misused"],
+["principal / principle","noun / adjective","PRIN-si-pul (both)","Principal: the head of a school, or main. Principle: a fundamental rule or belief.",["The principal opened the meeting.","Fairness is a guiding principle of our policy."],"school principal, principal reason, in principle, guiding principle","Same sound, different spelling. Matters in written reports and slides.","Often misused"],
+["comprise","verb","kum-PRIZE","To consist of; to be made up of.",["The committee comprises six members.","Six members make up the committee."],"comprise of (avoid), be composed of","Say \"comprises six members\". \"Is comprised of\" is widely criticised in formal writing; use \"consists of\".","Often misused"],
+["precise","adjective","pri-SICE","Exact and accurate in every detail.",["Can you give me the precise figure?","Be precise about what you need from the board."],"precise figure, precise wording, to be precise","\"To be precise...\" is a strong bridge when you want to correct a vague statement, including your own.","Precision"],
+["ambiguous","adjective","am-BIG-yoo-us","Having more than one possible meaning, and so unclear.",["The instruction was ambiguous, so staff interpreted it differently.","Let's remove any ambiguous wording before we publish."],"ambiguous wording, deliberately ambiguous, ambiguity","Naming ambiguity calmly in a meeting (\"That's ambiguous; do we mean A or B?\") shows leadership.","Precision"],
+["coherent","adjective","koh-HEER-ent","Logical and consistent; the parts fit together clearly.",["We need a coherent strategy, not ten separate projects.","Her argument was coherent and well supported."],"coherent strategy, coherent argument, coherence","The opposite, \"incoherent\", is strong criticism. Use it carefully about people's work.","Precision"],
+["pertinent","adjective","PUR-ti-nent","Directly relevant to the matter being discussed.",["That is a pertinent question.","Please share only the pertinent details."],"pertinent question, pertinent information, pertinent to","A polished alternative to \"relevant\", good for praising a question in Q&A.","Precision"],
+["delineate","verb","di-LIN-ee-ayt","To describe or mark out something precisely, especially boundaries or roles.",["The policy delineates each department's responsibilities.","Let me delineate what is in and out of scope."],"delineate roles, clearly delineated, delineate boundaries","Four syllables: di-LIN-ee-ayt. Useful when roles are unclear.","Precision"],
+["elucidate","verb","i-LOO-si-dayt","To make something clear by explaining it.",["Could you elucidate that point for the committee?","The diagram elucidates the process."],"elucidate a point, further elucidate","Very formal. In speech, \"clarify\" or \"explain\" is usually better; save \"elucidate\" for academic writing.","Precision"],
+["cogent","adjective","KOH-jent","Clear, logical and convincing.",["She presented a cogent case for reform.","The report offers a cogent analysis of the problem."],"cogent argument, cogent case, cogent analysis","Soft g: KOH-jent. A high compliment for reasoning.","Precision"],
+["clarify","verb","KLAR-i-fy","To make something easier to understand by explaining it in more detail.",["Let me clarify what I meant.","Could you clarify the deadline?"],"clarify a point, seek clarification, let me clarify","\"Let me clarify\" sounds confident; \"Sorry, what I was trying to say was...\" sounds unsure.","Precision"],
+["persuasive","adjective","per-SWAY-siv","Good at making people agree or believe something.",["Her most persuasive point was the cost saving.","Data makes your proposal more persuasive."],"persuasive argument, highly persuasive, persuasive evidence","Persuasion = logic (evidence) + credibility (you) + emotion (why it matters to them).","Persuasion"],
+["credible","adjective","KRED-i-bul","Able to be believed or trusted.",["We need a credible plan to recover the deficit.","Is the source credible?"],"credible plan, credible threat, credibility","Do not confuse with \"credulous\" (too ready to believe things).","Persuasion"],
+["conviction","noun","kun-VIK-shun","A firmly held belief, or the quality of showing you believe what you say.",["She spoke with conviction.","It is my conviction that every child can learn."],"speak with conviction, deep conviction, strong conviction","Conviction is heard in your voice: steady pace, falling tone, no hedges.","Persuasion"],
+["incentive","noun","in-SEN-tiv","Something that encourages a person to do something.",["Bonuses are an incentive for early submission.","What is the incentive for partners to join?"],"provide an incentive, financial incentive, incentivise","Think about the listener's incentive before you persuade: what do they gain?","Persuasion"],
+["leverage","verb / noun","LEV-er-ij (UK), LEV-rij (US)","To use something you have to gain an advantage; the power to influence.",["We can leverage our alumni network.","Strong results give us leverage in negotiations."],"leverage resources, gain leverage, leverage strengths","Overused in business speech. Often \"use\" is clearer: \"use our network\".","Persuasion"],
+["resonate","verb","REZ-uh-nayt","To be meaningful to someone, or to match their feelings.",["The message resonated with parents.","Choose examples that resonate with your audience."],"resonate with, deeply resonate","A good test for a speech: will this story resonate with these listeners?","Persuasion"],
+["underscore","verb","un-der-SKOR","To emphasise or show clearly that something is important.",["These results underscore the need for training.","I want to underscore one point."],"underscore the need, underscore the importance","A strong alternative to \"emphasise\", good in conclusions.","Persuasion"],
+["galvanise","verb","GAL-vuh-nize","To shock or excite people into taking action.",["The inspection report galvanised the staff.","We need a goal that galvanises the whole team."],"galvanise support, galvanise into action","Powerful leadership word for motivating change.","Persuasion"],
+["pedagogy","noun","PED-uh-goj-ee","The method and practice of teaching.",["Our pedagogy emphasises active learning.","The workshop focuses on pedagogy, not content."],"effective pedagogy, pedagogical approach","Pronunciations vary: PED-uh-goj-ee or PED-uh-goh-jee are both accepted.","Academic"],
+["cohort","noun","KOH-hort","A group of people with a shared characteristic, studied or taught together.",["The 2025 cohort performed better in mathematics.","We followed one cohort for three years."],"student cohort, cohort study, first cohort","In research, a cohort is a whole group, not one companion.","Academic"],
+["longitudinal","adjective","lon-ji-TYOO-di-nul","Following the same people or things over a long period of time.",["A longitudinal study tracked students for five years.","We need longitudinal data, not a single snapshot."],"longitudinal study, longitudinal data","Opposite: cross-sectional (one point in time).","Academic"],
+["qualitative / quantitative","adjective","KWOL-i-tuh-tiv / KWON-ti-tuh-tiv","Qualitative: about qualities, using words (interviews). Quantitative: about amounts, using numbers (surveys, scores).",["We combined quantitative test scores with qualitative interviews.","The qualitative data explains why scores rose."],"qualitative research, quantitative data, mixed methods","Say the middle clearly: KWON-ti-tuh-tiv, not \"quantitive\".","Academic"],
+["inference","noun","IN-fer-ens","A conclusion reached from evidence and reasoning.",["The inference is that smaller classes help.","We should be careful about drawing inferences from one school."],"draw an inference, make an inference, infer","Speakers imply; listeners infer. \"You're implying...\", not \"You're inferring...\".","Academic"],
+["plausible","adjective","PLAW-zi-bul","Seeming reasonable or likely to be true.",["That is a plausible explanation, but we need evidence.","There are two plausible interpretations."],"plausible explanation, highly plausible","A careful academic word: plausible is not the same as proven.","Academic"],
+["criteria","noun (plural)","kry-TEER-ee-uh","The standards used to judge something. Singular: criterion.",["What are the criteria for promotion?","The main criterion is attendance."],"selection criteria, meet the criteria, assessment criteria","\"Criteria\" is plural: \"these criteria are\", not \"this criteria is\". Same with phenomena / phenomenon.","Academic"],
+["discourse","noun","DIS-kors","Serious discussion or communication on a subject, often in writing or speech.",["Public discourse on education has become polarised.","Classroom discourse shapes how students think."],"public discourse, academic discourse, discourse analysis","Formal. In everyday meetings, \"discussion\" or \"debate\" is clearer.","Academic"],
+["agenda","noun","uh-JEN-duh","A list of items to be discussed at a meeting.",["The first item on the agenda is the budget.","Please send agenda items by Wednesday."],"set the agenda, on the agenda, agenda item","\"Hidden agenda\" means a secret aim, so use it carefully.","Meetings"],
+["minutes","noun (plural)","MIN-its","The official written record of what was said and decided at a meeting.",["Who will take the minutes?","The minutes of the last meeting were approved."],"take the minutes, approve the minutes, circulate the minutes","Always plural in this meaning: \"the minutes are...\".","Meetings"],
+["adjourn","verb","uh-JURN","To end or pause a meeting, to continue later.",["The meeting is adjourned until Monday.","Let's adjourn for lunch."],"adjourn a meeting, adjourn until","The silent d: uh-JURN.","Meetings"],
+["quorum","noun","KWOR-um","The minimum number of members who must be present for decisions to be valid.",["We cannot vote; we don't have a quorum.","A quorum is five members."],"have a quorum, lack a quorum, quorate","Important for boards and committees. Check it before formal votes.","Meetings"],
+["table","verb","TAY-bul","UK/Commonwealth: to present an item for discussion. US: to postpone discussion.",["I would like to table a motion on attendance. (UK: present it)","Let's table this until next month. (US: postpone it)"],"table a motion, table a proposal","Dangerous with international audiences: the two meanings are opposite. Say \"present\" or \"postpone\" instead.","Meetings"],
+["follow up","phrasal verb / noun","FOL-oh UP (verb), FOL-oh-up (noun)","To take further action on something; the further action itself.",["I'll follow up with the finance team.","Please send a follow-up email by Friday."],"follow up on, follow up with, follow-up meeting","Verb: two words (follow up). Noun and adjective: hyphenated (a follow-up).","Meetings"],
+["recap","verb / noun","REE-kap","To repeat the main points briefly; a short summary.",["Let me recap what we've agreed.","Here is a quick recap of last week."],"quick recap, recap the main points","A chair who recaps every 15 minutes keeps the meeting on track.","Meetings"],
+["deliberate","verb / adjective","di-LIB-er-ayt (verb), di-LIB-er-it (adj.)","Verb: to think or discuss carefully before deciding. Adjective: done on purpose.",["The committee will deliberate and decide on Friday.","It was a deliberate choice to start small."],"deliberate on, deliberate decision, deliberately","Like \"articulate\", the verb ends \"-ate\", the adjective \"-it\".","Meetings"],
+["accountability","noun","uh-kown-tuh-BIL-i-tee","Being responsible for your decisions and actions, and willing to explain them.",["Accountability starts with leadership.","Every action needs clear accountability."],"take accountability, hold accountable, culture of accountability","Leaders model it by saying \"That was my decision, and here is what I learned.\"","Leadership"],
+["integrity","noun","in-TEG-ri-tee","The quality of being honest and having strong moral principles.",["Our reputation depends on integrity in assessment.","He acted with integrity under pressure."],"act with integrity, academic integrity, personal integrity","\"Academic integrity\" is the standard term for honesty in assessment.","Leadership"],
+["empower","verb","im-POW-er","To give people the authority, confidence or means to act.",["We want to empower teachers to make decisions.","Training empowers staff to solve problems themselves."],"empower staff, empower students, empowerment","Empowering means giving real authority, not only encouragement.","Leadership"],
+["resilience","noun","ri-ZIL-yens","The ability to recover quickly from difficulty.",["Our students showed great resilience this year.","We are building resilience into our systems."],"build resilience, show resilience, resilient","Can describe people, teams, systems and finances.","Leadership"],
+["strategic","adjective","struh-TEE-jik","Relating to long-term goals and how to achieve them.",["This is a strategic decision, not an operational one.","We need a strategic plan for the next five years."],"strategic plan, strategic priority, strategically","Strategic = what and why (long term). Operational = how (day to day).","Leadership"],
+["initiative","noun","i-NISH-uh-tiv","A new plan or programme; also the ability to act without being told.",["The reading initiative reached 2,000 students.","She took the initiative and called the parents."],"launch an initiative, take the initiative, show initiative","Two meanings. Both are positive in leadership contexts.","Leadership"],
+["transparent","adjective","trans-PAIR-ent","Open and honest, with nothing hidden.",["We will be transparent about the budget.","A transparent process builds trust."],"transparent process, fully transparent, transparency","Say what you will share and when: \"We will publish the results on Monday.\"","Leadership"],
+["vision","noun","VIZH-un","A clear idea of what the future should be like.",["Our vision is a school where every child reads by age seven.","She communicated the vision clearly."],"share a vision, clear vision, strategic vision","A strong vision fits in one sentence that anyone can repeat.","Leadership"],
+["equipment","noun (uncountable)","i-KWIP-ment","The tools or machines needed for a job.",["We received new laboratory equipment.","Three pieces of equipment are broken."],"a piece of equipment, office equipment","Uncountable: never \"equipments\". Count with \"pieces of equipment\". Same with furniture, information, luggage.","Often misused"],
+["information","noun (uncountable)","in-fer-MAY-shun","Facts or details about something.",["Thank you for the information.","I have two pieces of information to share."],"useful information, a piece of information","Never \"informations\" or \"an information\". Also uncountable: feedback, research, evidence, staff (as a group).","Often misused"],
+["borrow / lend","verb","BOR-oh / LEND","Borrow = take something for a while. Lend = give something for a while.",["Can I borrow your projector?","Can you lend me your projector?"],"borrow from, lend to","\"Can you borrow me...\" is common locally but incorrect internationally. You borrow FROM someone; someone lends TO you.","Often misused"],
+["since / for","preposition","SINS / FOR","Since + a starting point in time; for + a length of time.",["I have worked here since 2018.","I have worked here for eight years."],"since January, for two years","Say \"for two years\", not \"since two years\". Use since only with a point in time.","Often misused"],
+["the reason is that","phrase","thuh REE-zun iz THAT","The correct way to introduce an explanation after \"the reason\".",["The reason is that funding was delayed.","We delayed the launch because funding was late."],"the reason is that, the reason why (optional)","\"The reason is because\" repeats itself. Say \"The reason is that...\" or just \"because...\".","Often misused"],
+["return / repeat","verb","ri-TURN / ri-PEET","Return means go back; repeat means say or do again. Neither needs \"back\" or \"again\".",["I will return on Monday.","Could you repeat the question?"],"return to, repeat the question","\"Return back\" and \"repeat again\" are redundant. Same for \"reply back\".","Often misused"],
+["older brother / sister","phrase","OHL-der BRUH-ther","A sibling who is older than you.",["My older sister is a nurse.","He is my elder brother. (Also correct.)"],"older/elder brother, younger sister","\"Senior brother\" is common in West African English but sounds unusual internationally. Use \"older\" or \"elder\".","Often misused"],
+["switch off / turn off","phrasal verb","SWITCH OFF / TURN OFF","To stop a light or machine working.",["Please switch off the projector.","Turn off your phones during the exam."],"switch off the light, turn on/off","\"Off the light\" or \"on the fan\" is local usage. Internationally, say \"switch off the light\" and \"turn on the fan\".","Often misused"],
+["I'll be right back","phrase","I'll bee RITE BAK","Said when you are leaving for a short time and returning soon.",["Excuse me, I'll be right back.","Give me two minutes; I'll be back shortly."],"be right back, back shortly","\"I'm coming\" (meaning \"I'll be back\") confuses international listeners, who hear the opposite. Say \"I'll be right back\".","Often misused"]
+].map(a=>({w:a[0],pos:a[1],say:a[2],m:a[3],ex:a[4],col:a[5],tip:a[6],cat:a[7]}));
+const CATS=["All","Precision","Persuasion","Academic","Meetings","Leadership","Often misused","My words"];
+const BOXDAYS=[0,1,3,7,14,30];
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dstr(new Date());
+const dayNum=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const rng=seed=>{let s=(seed%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
+const pickN=(arr,n,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const words=t=>(t.toLowerCase().match(/[a-z']+/g)||[]);
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const shuffleOpts=(item,r)=>{const o=item[1].map((t,i)=>({t,ok:i===item[2]}));return pickN(o,o.length,r)};
+
+/* ---------- State ---------- */
+const KEY="swp-progress-v1";
+let S={xp:0,streak:0,best:0,last:"",days:{},hist:[],done:{},updated:0};
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)S=Object.assign(S,j)}catch(e){}
+let db=null,docRef=null,saving=false,pendingSave=false,dict=null,sample=null,tts=null;
+
+function saveLocal(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+async function saveRemote(){
+  if(!docRef)return;
+  if(saving){pendingSave=true;return}
+  saving=true;
+  try{await docRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}
+  saving=false;
+  if(pendingSave){pendingSave=false;saveRemote()}
+}
+function save(){saveLocal();saveRemote()}
+function prune(){
+  const t=today();for(const k of Object.keys(S.done))if(k!==t)delete S.done[k];
+  if(S.hist.length>120)S.hist=S.hist.slice(-120);
+}
+function addXp(n,step){
+  const t=today();
+  if(S.last!==t){
+    const y=new Date();y.setDate(y.getDate()-1);
+    S.streak=S.last===dstr(y)?S.streak+1:1;S.last=t;S.best=Math.max(S.best||0,S.streak);
+  }
+  S.xp+=n;S.days[t]=(S.days[t]||0)+n;
+  if(step){S.done[t]=S.done[t]||[];if(!S.done[t].includes(step))S.done[t].push(step)}
+  prune();save();renderStats();
+}
+function logHist(o){S.hist.push(Object.assign({d:today(),t:Date.now()},o));save()}
+function level(){let cur=LEVELS[0],next=null;for(let i=0;i<LEVELS.length;i++){if(S.xp>=LEVELS[i][0]){cur=LEVELS[i];next=LEVELS[i+1]||null}}return{cur,next}}
+function streakNow(){const t=today(),y=new Date();y.setDate(y.getDate()-1);return(S.last===t||S.last===dstr(y))?S.streak:0}
+function renderStats(){
+  $("#sStreak").textContent=streakNow();
+  $("#sXp").textContent=S.xp+" XP";
+  $("#sLvl").textContent=level().cur[1];
+  const tx=S.days[today()]||0;$("#sToday").textContent=tx;
+  $("#ringArc").setAttribute("stroke-dashoffset",157*(1-Math.min(1,tx/GOAL)));
+}
+
+/* ---------- Today's lesson content ---------- */
+function lessonFor(practice){
+  const fi=Object.keys(TRACKS).indexOf(S.focus||"mix");
+  const r=rng(practice?Math.floor(Math.random()*1e9):dayNum()*7+3+fi*1000);
+  return{
+    passage:pickN(pool("passages"),1,r)[0],
+    words:pickN(pool("words"),5,r).map(w=>({w,o:shuffleOpts(w,r)})),
+    prompt:pickN(pool("prompts"),1,r)[0],
+    scen:pickN(pool("scen"),1,r)[0],
+    rew:pickN(pool("rew"),1,r)[0]
+  };
+}
+
+/* ---------- Speech analysis ---------- */
+function analyze(text,secs){
+  const low=" "+text.toLowerCase().replace(/[^a-z'\s]/g," ").replace(/\s+/g," ")+" ";
+  const count=list=>{const out={};let total=0;for(const f of list){const m=low.match(new RegExp(" "+reEsc(f)+"(?= )","g"));if(m){out[f]=m.length;total+=m.length}}return{out,total}};
+  const w=words(text),n=w.length,min=Math.max(secs,1)/60;
+  const F=count(FILLERS),H=count(HEDGES.filter(h=>!FILLERS.includes(h)));
+  let reps=0;for(let i=1;i<w.length;i++)if(w[i]===w[i-1]&&w[i].length>1)reps++;
+  const sents=text.split(/[.!?]+/).map(s=>words(s).length).filter(Boolean);
+  return{n,wpm:secs>3?Math.round(n/min):0,fillers:F.total,fl:F.out,fpm:secs>3?+(F.total/min).toFixed(1):0,hedges:H.total,hl:H.out,reps,longest:sents.length?Math.max(...sents):0};
+}
+function highlight(text){
+  let h=esc(text);
+  const mk=(list,cls)=>{for(const f of list.slice().sort((a,b)=>b.length-a.length)){h=h.replace(new RegExp("\\b("+reEsc(f).replace(/'/g,"(?:'|&#39;)")+")\\b","gi"),'<mark class="'+cls+'">$1</mark>')}};
+  mk(FILLERS,"f");mk(HEDGES.filter(x=>!FILLERS.includes(x)),"h");
+  return h.replace(/<mark class="(f|h)"><mark class="(f|h)">(.*?)<\/mark><\/mark>/g,'<mark class="$1">$3</mark>');
+}
+function metricsHTML(a){
+  const fl=Object.entries(a.fl).map(([k,v])=>esc(k)+" ×"+v).join(", ")||"none";
+  const tip=a.wpm===0?"":a.wpm<115?"Slow: fine for emphasis, but add energy.":a.wpm<=165?"Ideal pace for presenting.":"Fast: slow down and pause at full stops.";
+  return`<div class="metrics">
+    <div class="met"><b style="color:var(--red)">${a.fillers}</b><small>fillers (${a.fpm}/min)</small></div>
+    <div class="met"><b style="color:var(--amb)">${a.hedges}</b><small>hedges that weaken you</small></div>
+    <div class="met"><b>${a.wpm||"–"}</b><small>words per minute</small></div>
+    <div class="met"><b>${a.reps}</b><small>stumbles (repeated words)</small></div>
+  </div><p class="muted">Fillers heard: ${fl}. ${tip} ${a.longest>30?"Your longest sentence ran "+a.longest+" words; aim for under 25.":""}</p>`;
+}
+
+/* ---------- Recorder (dictation, or typing) ---------- */
+const rec={on:false,base:"",partial:"",t0:0,ta:null,cb:null,timer:null,limit:0};
+function recText(){return(rec.base+(rec.partial?" "+rec.partial:"")).trim()}
+function startRec(ta,limit,onTick,onEnd){
+  rec.ta=ta;rec.base=ta.value.trim();rec.partial="";rec.t0=Date.now();rec.limit=limit;rec.on=true;rec.cb=onTick;rec.end=onEnd;
+  if(dict){dict.start().catch(e=>{if(e&&e.code==="not_granted")dict=null;noteMic(e)})}
+  clearInterval(rec.timer);
+  rec.timer=setInterval(()=>{const s=(Date.now()-rec.t0)/1000;onTick&&onTick(s);if(limit&&s>=limit)stopRec()},250);
+}
+async function stopRec(){
+  if(!rec.on)return 0;
+  rec.on=false;clearInterval(rec.timer);
+  const secs=(Date.now()-rec.t0)/1000;
+  if(dict){try{await dict.stop()}catch(e){}}
+  if(dict&&rec.ta&&recText())rec.ta.value=recText();
+  rec.partial="";
+  rec.end&&rec.end(secs);
+  return secs;
+}
+function noteMic(e){const n=$("#micNote");if(n)n.textContent="Microphone unavailable, so type what you said instead. The timer still runs."}
+function micLine(){return dict?"Speak out loud. Your words appear below as you talk (most phones need a connection for this). Offline, speak with the timer, then type what you said.":"Speak out loud with the timer, then type what you said to see your analysis."}
+
+/* ---------- Claude coach ---------- */
+const COACH_ROLE="You are an exacting but warm executive speech coach. Your student is an academic lead and business professional, educated in English since childhood, who wants to speak with clarity, precision and persuasion, without fillers, hedging or stumbling. Judge spoken English for a professional audience. Note any phrasing that is understandable locally but unclear to international listeners. Be specific and quote their words. Keep each item short.";
+async function coach(task,answer,extra){
+  if(!sample)throw new Error("unavailable");
+  const prompt=COACH_ROLE+"\n\nTASK: "+task+(extra?"\n"+extra:"")+"\n\nSTUDENT'S ANSWER (transcribed speech or typed):\n\"\"\""+answer+"\"\"\"\n\nReply with JSON only, in this shape: {\"scores\":{\"clarity\":1-10,\"precision\":1-10,\"structure\":1-10,\"persuasion\":1-10},\"verdict\":\"one sentence\",\"strengths\":[\"up to 2\"],\"fixes\":[{\"said\":\"exact words they used\",\"better\":\"stronger version\",\"why\":\"short reason\"}],\"rewrite\":\"a model version of their whole answer, same ideas, under 120 words, written to be spoken\",\"tomorrow\":\"one micro-drill for tomorrow\"}. Up to 3 fixes.";
+  let j;
+  try{j=await sample.json(prompt)}catch(e){
+    if(e&&e.code)throw e;
+    const r=await sample(prompt);const m=(r.text||"").match(/\{[\s\S]*\}/);j=JSON.parse(m?m[0]:"{}");
+  }
+  return j||{};
+}
+function coachHTML(j){
+  const sc=j.scores||{};
+  const bars=["clarity","precision","structure","persuasion"].map(k=>{const v=Math.max(0,Math.min(10,+sc[k]||0));return`<div class="bar"><span>${k[0].toUpperCase()+k.slice(1)}</span><i><em style="width:${v*10}%"></em></i><b>${v}/10</b></div>`}).join("");
+  const fixes=(j.fixes||[]).slice(0,3).map(f=>`<div class="fix"><s>${esc(f.said)}</s><br><ins>${esc(f.better)}</ins><br><span class="muted">${esc(f.why)}</span></div>`).join("");
+  const st=(j.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join("");
+  return`<div class="coach"><h3>Coach's notes</h3><div class="bars">${bars}</div>
+  <p><b>${esc(j.verdict||"")}</b></p>${st?`<ul>${st}</ul>`:""}${fixes}
+  ${j.rewrite?`<div class="note" style="margin-top:12px"><b>Say it like this</b><br><span id="rewriteText">${esc(j.rewrite)}</span></div><button data-act="say" data-say="rewriteText" class="ttsb">Hear it spoken</button>`:""}
+  ${j.tomorrow?`<p class="muted">Tomorrow's micro-drill: ${esc(j.tomorrow)}</p>`:""}</div>`;
+}
+async function runCoach(box,btn,task,answer,extra){
+  if(!answer||words(answer).length<5){box.innerHTML='<p class="note">Say or type at least a sentence first.</p>';return}
+  btn.disabled=true;box.innerHTML='<p class="note">Your coach is listening back...</p>';
+  try{const j=await coach(task,answer,extra);box.innerHTML=coachHTML(j);syncTts();if(j.scores)logHist({kind:"coach",score:Math.round(((+j.scores.clarity||0)+(+j.scores.precision||0)+(+j.scores.structure||0)+(+j.scores.persuasion||0))/4*10)/10})}
+  catch(e){box.innerHTML='<p class="note">'+(e&&e.code==="rate_limited"?"The coach is busy. Try again in a minute.":e&&e.code==="not_granted"?"Coaching was turned off for this page. Use the self-check above.":"The coach could not answer just now. Use the self-check and try again later.")+"</p>";if(e&&e.code==="not_granted"){sample=null;syncCoach()}}
+  btn.disabled=false;
+}
+function syncCoach(){document.querySelectorAll(".coachb").forEach(b=>b.classList.toggle("hide",!sample))}
+function syncTts(){document.querySelectorAll(".ttsb").forEach(b=>b.classList.toggle("hide",!tts))}
+function speak(text){if(!tts)return;tts.speak(text,{language:"en",rate:.95}).catch(()=>{})}
+
+/* ---------- Views ---------- */
+let L=lessonFor(false),mode="today",step=null,practiceKind=null;
+function curStep(){const d=S.done[today()]||[];return STEPS.find(s=>!d.includes(s[0]))?.[0]||"end"}
+
+function renderToday(){
+  const d=S.done[today()]||[];
+  if(!step)step=curStep();
+  const path=STEPS.map((s,i)=>`<button class="node ${d.includes(s[0])?"done":""} ${step===s[0]?"cur":""}" data-act="goto" data-step="${s[0]}" aria-label="${s[1]}"><span class="dot">${d.includes(s[0])?'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}</span><span>${s[1]}</span></button>`).join("");
+  $("#view").innerHTML=`${segHTML()}<div class="path">${path}</div><div class="card" id="stage"></div>`;
+  drill(step,$("#stage"),false);
+}
+function segHTML(){return`<div class="seg" role="group" aria-label="Lesson focus"><span class="muted">Focus:</span>${Object.entries(TRACKS).map(([k,v])=>`<button data-act="focus" data-f="${k}" class="${(S.focus||"mix")===k?"on":""}" aria-pressed="${(S.focus||"mix")===k}">${v}</button>`).join("")}</div>`}
+function renderPractice(){
+  if(practiceKind){$("#view").innerHTML=`<div class="row" style="margin-bottom:14px"><button data-act="pback">Back to drills</button></div><div class="card" id="stage"></div>`;drill(practiceKind,$("#stage"),true);return}
+  $("#view").innerHTML=`${segHTML()}<div class="card"><h2>Extra practice</h2><p class="lead">Finished today's lesson, or want more reps on one skill? Each round draws fresh material and earns XP.</p>
+  <div class="pr">${STEPS.map(s=>`<button data-act="pstart" data-step="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join("")}</div></div>`;
+}
+function drill(kind,el,practice){
+  if(practice)L=lessonFor(true);
+  ({warm:dWarm,words:dWords,filler:dFiller,structure:dStructure,rewrite:dRewrite,end:dEnd})[kind](el,practice);
+  syncCoach();syncTts();
+}
+function finish(kind,practice,el,extraMsg){
+  addXp(XP[kind],practice?null:kind);
+  const next=practice?null:curStep();
+  el.querySelector(".fin")?.remove();
+  el.insertAdjacentHTML("beforeend",`<div class="note fin" style="margin-top:16px"><b>+${XP[kind]} XP.</b> ${extraMsg||""}</div><div class="row fin">${practice?'<button class="pri" data-act="pagain">Another round</button>':`<button class="pri" data-act="next">${next==="end"?"Finish today's lesson":"Next: "+STEPS.find(s=>s[0]===next)[1]}</button>`}</div>`);
+}
+
+function recBlock(id,limit){
+  return`<p class="muted" id="micNote">${micLine()}</p>
+  <div class="row"><button class="rec" id="${id}Btn">Start speaking</button><span class="timer" id="${id}Tm">${limit?fmt(limit):"0:00"}</span><span class="live hide" id="${id}Live">Recording</span></div>
+  <textarea id="${id}Ta" placeholder="Your words appear here. You can also type."></textarea>`;
+}
+const fmt=s=>Math.floor(s/60)+":"+pad(Math.floor(s%60));
+function wireRec(id,limit,onDone){
+  const btn=$("#"+id+"Btn"),tm=$("#"+id+"Tm"),live=$("#"+id+"Live"),ta=$("#"+id+"Ta");
+  btn.onclick=()=>{
+    if(rec.on){stopRec();return}
+    btn.textContent="Stop";live.classList.remove("hide");
+    startRec(ta,limit,s=>{const v=limit?Math.max(0,limit-s):s;tm.textContent=fmt(v);tm.classList.toggle("hot",!!limit&&v<=10);if(rec.on&&dict)ta.value=recText()},secs=>{btn.textContent="Start again";live.classList.add("hide");onDone(secs,ta.value.trim())});
+  };
+}
+
+function dWarm(el,practice){
+  const p=L.passage,n=words(p).length;
+  el.innerHTML=`<div class="kicker">Step 1 · Warm-up · ${XP.warm} XP</div><h2>Read it aloud. Pause at every line.</h2>
+  <p class="lead">Silence sounds confident; fillers sound unsure. At each blue mark, stop for one full beat and breathe. Land each sentence with your voice going down, not up. Aim for 130 to 160 words per minute.</p>
+  <div class="passage">${esc(p).replace(/ \/ /g,' <span class="ps"></span> ')}</div>
+  <div class="row" style="margin-bottom:6px"><button class="ttsb" data-act="sayp">Hear a model reading</button></div>
+  ${recBlock("w",0)}<div id="wOut"></div>`;
+  el.dataset.say=p.replace(/ \/ /g,", ");
+  wireRec("w",0,(secs,txt)=>{
+    if(secs<6){$("#wOut").innerHTML='<p class="note">Read the whole passage aloud, then press Stop.</p>';return}
+    const wpm=Math.round(n/(secs/60));
+    const a=analyze(txt,secs);
+    const msg=wpm<115?"A little slow. Keep the pauses, but speak each phrase with more energy.":wpm<=165?"Well paced. This is the speed of a confident presenter.":"Too fast. Make the pauses longer; they are part of the message.";
+    $("#wOut").innerHTML=`<div class="metrics"><div class="met"><b>${wpm}</b><small>words per minute</small></div><div class="met"><b style="color:var(--red)">${a.fillers}</b><small>fillers</small></div><div class="met"><b>${fmt(secs)}</b><small>time</small></div></div><p>${msg}</p>`;
+    finish("warm",practice,el);
+  });
+}
+
+function dWords(el,practice){
+  let i=0,right=0;
+  const show=()=>{
+    if(i>=L.words.length){
+      el.innerHTML=`<div class="kicker">Step 2 · Sharper words · ${XP.words} XP</div><h2>${right} of ${L.words.length} correct.</h2><p class="lead">${right>=4?"Strong instincts. Use one of today's words in a real conversation before tonight.":"Review the words you missed and say each strong sentence aloud three times."}</p><div class="hl">${L.words.map(x=>{const ok=x.w[1][x.w[2]];return`<div style="margin:6px 0">${esc(x.w[0].replace(/\[(.*?)\]/g,"¤"))
+        .replace(/¤/,"<b>"+esc(ok)+"</b>").replace(/¤/g,"")}</div>`}).join("")}</div>`;
+      finish("words",practice,el);return;
+    }
+    const it=L.words[i];
+    el.innerHTML=`<div class="kicker">Step 2 · Sharper words · question ${i+1} of ${L.words.length}</div><h2>Choose the precise replacement.</h2>
+    <p class="lead">Vague words make you search for more words, which is when fillers creep in. Precise words finish the thought.</p>
+    <p class="sent">${esc(it.w[0]).replace(/\[(.*?)\]/g,"<u>$1</u>")}</p>
+    <div class="opts">${it.o.map((o,k)=>`<button data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div id="wFb"></div>`;
+    el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+      const o=it.o[+b.dataset.k];
+      el.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(it.o[k].ok)x.classList.add("ok")});
+      if(o.ok)right++;else b.classList.add("no");
+      $("#wFb").innerHTML=`<div class="note"><b>${o.ok?"Correct.":"Not quite."}</b> ${esc(it.w[3])}</div><div class="row"><button class="pri" id="wNext">${i<L.words.length-1?"Next":"See results"}</button></div>`;
+      $("#wNext").onclick=()=>{i++;show()};$("#wNext").focus();
+    });
+  };
+  show();
+}
+
+function dFiller(el,practice){
+  const pr=L.prompt;
+  el.innerHTML=`<div class="kicker">Step 3 · Filler free · ${XP.filler} XP</div><h2>Talk for 60 seconds. No um, no uh.</h2>
+  <p class="lead">Take 10 seconds to choose your one main point. When you feel a filler coming, close your mouth and pause instead. A pause of one second feels long to you and normal to your listener.</p>
+  <p class="prompt">${esc(pr)}</p>
+  ${recBlock("f",60)}<div id="fOut"></div>`;
+  wireRec("f",60,(secs,txt)=>{
+    const a=analyze(txt,secs);
+    $("#fOut").innerHTML=`<div id="fMet">${metricsHTML(a)}</div><div class="hl">${txt?highlight(txt):'<span class="muted">No words captured. Type what you said to see your analysis.</span>'}</div>
+    <p class="legend"><mark class="f">red</mark> fillers · <mark class="h">amber</mark> hedges. Speech recognition sometimes drops "um" and "uh", so also count them honestly yourself.</p>
+    <div class="row" style="margin-top:12px"><button class="pri coachb" id="fCoach">Get coaching</button><button id="fRe">Re-analyse my edits</button></div><div id="fCo"></div>`;
+    $("#fRe").onclick=()=>{const t=$("#fTa").value.trim();const b=analyze(t,secs);$("#fOut").querySelector(".hl").innerHTML=highlight(t);$("#fMet").innerHTML=metricsHTML(b)};
+    $("#fCoach").onclick=()=>runCoach($("#fCo"),$("#fCoach"),"60-second impromptu talk on: "+pr,$("#fTa").value.trim(),"Duration "+Math.round(secs)+" s, "+a.wpm+" wpm, "+a.fillers+" fillers detected.");
+    syncCoach();
+    if(txt)logHist({kind:"talk",fpm:a.fpm,wpm:a.wpm,hedges:a.hedges});
+    finish("filler",practice,el,a.fpm<=1?"Excellent control.":a.fpm<=3?"Good. Push for under one filler per minute.":"Keep going. Fillers drop fast with daily reps.");
+  });
+}
+
+function dStructure(el,practice){
+  const [sc,k]=L.scen,f=FW[k];
+  el.innerHTML=`<div class="kicker">Step 4 · Structure it · ${XP.structure} XP</div><h2>Answer with the ${esc(f.name)} framework.</h2>
+  <p class="lead">Words get stuck when you don't know where the sentence is going. A framework is your map: you always know the next stop. ${esc(f.name)} works ${esc(f.use)}.</p>
+  <p class="prompt">${esc(sc)}</p>
+  <div class="fw">${f.steps.map((s,i)=>`<div><b>${i+1}. ${esc(s[0])}</b><small>${esc(s[1])}</small><label><input type="checkbox" class="chk"> I did this</label></div>`).join("")}</div>
+  ${recBlock("s",90)}<div class="row"><button class="pri coachb" id="sCoach">Get coaching</button><button class="go" id="sDone">I covered every step</button></div><div id="sCo"></div>`;
+  wireRec("s",90,()=>{});
+  $("#sCoach").onclick=()=>runCoach($("#sCo"),$("#sCoach"),"Structured answer using the "+f.name+" framework ("+f.steps.map(s=>s[0]).join(", ")+") to: "+sc,$("#sTa").value.trim(),"Score 'structure' on how clearly each framework step appears, in order.");
+  $("#sDone").onclick=()=>{const c=[...el.querySelectorAll(".chk")].filter(x=>x.checked).length;$("#sDone").disabled=true;finish("structure",practice,el,c===f.steps.length?"Every step covered.":"You ticked "+c+" of "+f.steps.length+" steps. Try once more aloud before moving on.")};
+}
+
+function dRewrite(el,practice){
+  const [weak,strong]=L.rew;
+  el.innerHTML=`<div class="kicker">Step 5 · Power rewrite · ${XP.rewrite} XP</div><h2>Make it direct, specific and confident.</h2>
+  <p class="lead">Cut hedges (maybe, just, I think), apologies and vague amounts. Lead with the point. Add a number, a name or a deadline. Then say your version aloud twice.</p>
+  <p class="prompt" style="border-color:var(--amb)">${highlight(weak)}</p>
+  ${recBlock("r",0)}<div class="row"><button class="pri" id="rCheck">Compare with a model</button><button class="coachb" id="rCoach">Get coaching</button></div><div id="rOut"></div><div id="rCo"></div>`;
+  wireRec("r",0,()=>{});
+  $("#rCheck").onclick=()=>{
+    const t=$("#rTa").value.trim();const a=analyze(t,0);
+    $("#rOut").innerHTML=`<div class="note" style="margin-top:14px"><b>Your version</b><br>${t?highlight(t):"<span class='muted'>(empty)</span>"}<br><span class="muted">${a.n} words · ${a.hedges+a.fillers} weakeners · original had ${words(weak).length} words</span></div>
+    <div class="note"><b>Model version</b><br><span id="rModel">${esc(strong)}</span></div><div class="row"><button class="ttsb" data-act="say" data-say="rModel">Hear the model</button></div>`;
+    syncTts();
+    if(!el.querySelector(".fin"))finish("rewrite",practice,el,"Read the model aloud twice, falling tone at the end.");
+  };
+  $("#rCoach").onclick=()=>runCoach($("#rCo"),$("#rCoach"),"Rewrite this weak sentence to be direct, specific and persuasive: \""+weak+"\"",$("#rTa").value.trim(),"Score 'structure' on whether the point comes first.");
+}
+
+function dEnd(el){
+  const tx=S.days[today()]||0;
+  el.innerHTML=`<div class="done-box"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="var(--band)"/><path d="M28 50l13 13 28-30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>Lesson complete.</h2><p class="lead" style="margin:10px auto 18px">${tx} XP today, ${streakNow()}-day streak. Come back tomorrow for new material. One real-world task tonight: in your next meeting or call, replace one filler with a silent pause.</p>
+  <div class="row" style="justify-content:center"><a href="#practice"><button class="pri">Extra practice</button></a><a href="#progress"><button>See progress</button></a></div></div>`;
+}
+
+function renderProgress(){
+  const talks=S.hist.filter(h=>h.kind==="talk");
+  const last7=talks.slice(-7),avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length):0;
+  const fpm=last7.length?avg(last7.map(x=>x.fpm)).toFixed(1):"–";
+  const wpm=last7.length?Math.round(avg(last7.map(x=>x.wpm))):"–";
+  const coach=S.hist.filter(h=>h.kind==="coach").slice(-7);
+  const lv=level();const pct=lv.next?Math.round((S.xp-lv.cur[0])/(lv.next[0]-lv.cur[0])*100):100;
+  const cells=[];const d=new Date();d.setDate(d.getDate()-(16*7-1)-d.getDay()+6-6);
+  const start=new Date();start.setDate(start.getDate()-start.getDay()-15*7);
+  for(let i=0;i<16*7;i++){const x=new Date(start);x.setDate(start.getDate()+i);const k=dstr(x),v=S.days[k]||0;const fut=x>new Date();cells.push(`<i class="${fut?"":v>=GOAL?"l3":v>=40?"l2":v>0?"l1":""}" style="${fut?"opacity:.25":""}" title="${k}: ${v} XP"></i>`)}
+  $("#view").innerHTML=`<div class="grid2">
+   <div class="card"><h2>${lv.cur[1]}</h2><p class="lead">${lv.next?(lv.next[0]-S.xp)+" XP to "+lv.next[1]+".":"Top level reached."}</p>
+     <div class="bar" style="grid-template-columns:minmax(0,1fr) 3em"><i><em style="width:${pct}%"></em></i><b>${pct}%</b></div>
+     <div class="metrics"><div class="met"><b>${streakNow()}</b><small>day streak</small></div><div class="met"><b>${S.best||0}</b><small>best streak</small></div><div class="met"><b>${fpm}</b><small>fillers/min, last 7 talks</small></div><div class="met"><b>${wpm}</b><small>words/min, last 7</small></div>${coach.length?`<div class="met"><b>${avg(coach.map(c=>c.score)).toFixed(1)}</b><small>avg coach score /10</small></div>`:""}</div></div>
+   <div class="card"><h3 style="font-size:20px;margin-bottom:10px">Last 16 weeks</h3><div class="heat">${cells.join("")}</div><p class="muted">Dark green means the daily goal of ${GOAL} XP was met. Consistency beats intensity.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:20px">Fillers per minute in your 60-second talks</h3><p class="muted" style="margin:4px 0 8px">Target: under 1 per minute. Lower is better.</p>
+  ${talks.length>=2?'<div class="fig"><svg id="chart"></svg></div>':'<p class="note">Your trend appears after two filler-free talks. Complete step 3 of today\'s lesson to start the line.</p>'}</div>`;
+  const s=$("#chart");if(!s)return;
+  const data=talks.slice(-30);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m={l:34,r:16,t:14,b:26};const mx=Math.max(4,...data.map(x=>x.fpm))*1.1;
+    const X=i=>m.l+(data.length<2?0:i*(W-m.l-m.r)/(data.length-1)),Y=v=>H-m.b-v/mx*(H-m.t-m.b);
+    const ticks=[0,Math.round(mx/2),Math.floor(mx)];
+    const pts=data.map((x,i)=>X(i)+","+Y(x.fpm)).join(" ");
+    s.innerHTML=ticks.map(t=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`).join("")+
+    `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--band)" stroke-dasharray="5 5"/><text x="${W-m.r}" y="${Y(1)-6}" text-anchor="end">target</text>`+
+    `<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`+data.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.fpm)}" r="4" fill="var(--red)"/>`).join("")+
+    `<text x="${m.l}" y="${H-6}">${esc(data[0].d.slice(5))}</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">${esc(data[data.length-1].d.slice(5))}</text>`};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+/* ---------- Word bank ---------- */
+const wb={cat:"All",q:"",flash:null};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)};
+const wkey=w=>String(w||"").trim().toLowerCase();
+function my(){if(!S.my||typeof S.my!=="object")S.my={};return S.my}
+function findWord(w){const k=wkey(w);return BANK.find(e=>wkey(e.w)===k)||(my()[k]&&my()[k].e)||null}
+function wordCard(e){
+  const k=wkey(e.w),saved=!!my()[k],ex=(Array.isArray(e.ex)?e.ex:[e.ex]).filter(Boolean);
+  return`<div class="wc" data-w="${esc(k)}"><h3>${esc(e.w)} <small>${esc(e.pos)}</small></h3>
+  ${e.say?`<div class="say">Say it: ${esc(e.say)}</div>`:""}
+  <p>${esc(e.m)}</p>${ex.map(x=>`<p class="ex">${esc(x)}</p>`).join("")}
+  ${e.col?`<p><b>Goes with:</b> ${esc(e.col)}</p>`:""}${e.syn?`<p><b>Near words:</b> ${esc(e.syn)}</p>`:""}
+  ${e.tip?`<p class="tip"><b>Watch out:</b> ${esc(e.tip)}</p>`:""}
+  <div class="row"><button class="ttsb" data-act="wsay">Hear it</button><button data-act="wsave">${saved?"Saved for review":"Save for review"}</button><button data-act="wuse">Use it in a sentence</button></div>
+  <div class="wuse hide"><textarea placeholder="Write or say a sentence from your own work using “${esc(e.w)}”."></textarea><div class="row"><button class="pri coachb" data-act="wcheck">Check my sentence</button><button data-act="wcompare">Compare with examples</button></div><div class="wres"></div></div></div>`;
+}
+function dueList(){const t=today();return Object.keys(my()).filter(k=>(my()[k].due||"")<=t&&findWord(k))}
+function renderWords(){
+  if(wb.flash)return renderFlash();
+  const r=rng(dayNum()*13+5),todays=pickN(BANK,3,r),due=dueList(),n=Object.keys(my()).length;
+  $("#view").innerHTML=`<div class="card" style="margin-bottom:16px"><h2>Word bank</h2>
+  <p class="lead">Learn what words mean, how professionals use them in context, how to say them, and the mistakes to avoid. Search the bank as you type, or look up any word you hear.</p>
+  <form class="look" id="wForm"><input id="wq" type="search" placeholder="Type a word, e.g. mitigate, revert, nuance" value="${esc(wb.q)}" aria-label="Word to look up" autocomplete="off"><button class="pri" type="submit">Look up</button></form>
+  <div id="wLook"></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="font-size:22px">Review</h3><button class="go" data-act="wflash" ${due.length?"":"disabled"}>${due.length?"Review "+due.length+" due word"+(due.length>1?"s":""):"Nothing due"}</button></div>
+  <p class="muted" style="margin:0">${n?n+" word"+(n>1?"s":"")+" saved. Words come back after 1, 3, 7, 14 and 30 days, so they move into long-term memory.":"Save words below, or look one up. They come back for review on a spaced schedule."}</p></div>
+  <h3 style="font-size:22px;margin:0 0 12px">Today's three words</h3><div class="wcards" style="margin-bottom:22px">${todays.map(wordCard).join("")}</div>
+  <div class="card"><h3 style="font-size:22px;margin-bottom:12px">Browse</h3><div class="chips">${CATS.map(c=>`<button data-act="wcat" data-c="${c}" class="${wb.cat===c?"on":""}" aria-pressed="${wb.cat===c}">${c}</button>`).join("")}</div><div class="wlist" id="wList"></div></div>`;
+  renderWList();syncTts();syncCoach();
+  $("#wq").oninput=e=>{wb.q=e.target.value;renderWList()};
+  $("#wForm").onsubmit=e=>{e.preventDefault();lookUp($("#wq").value)};
+}
+function renderWList(){
+  const q=wkey(wb.q);
+  let list=wb.cat==="My words"?Object.keys(my()).map(findWord).filter(Boolean):BANK.filter(e=>wb.cat==="All"||e.cat===wb.cat);
+  if(q)list=list.filter(e=>wkey(e.w).includes(q)||wkey(e.m).includes(q));
+  $("#wList").innerHTML=list.length?list.map(e=>`<details><summary><b>${esc(e.w)}</b><span>${esc(e.m)}</span></summary>${wordCard(e)}</details>`).join(""):`<p class="note">${wb.cat==="My words"&&!q?"No saved words yet. Press “Save for review” on any word.":"No match in the bank. Press Look up to get a full explanation."}</p>`;
+  syncTts();syncCoach();
+}
+async function lookUp(raw){
+  const q=String(raw||"").trim().slice(0,60);const box=$("#wLook");if(!q)return;
+  const local=findWord(q);
+  if(local){box.innerHTML=`<div style="margin-top:14px">${wordCard(local)}</div>`;syncTts();syncCoach();return}
+  if(!sample){box.innerHTML=`<p class="note" style="margin-top:14px">“${esc(q)}” is not in the word bank yet. Full look-up of any word works when this page is opened on claude.ai while signed in.</p>`;return}
+  box.innerHTML='<p class="note" style="margin-top:14px">Looking it up...</p>';
+  const prompt="Explain the English word or phrase \""+q+"\" for a professional who speaks English fluently and works as an academic lead and in business. They want precise, internationally clear usage. If it is misspelled, explain the intended word. Reply with JSON only: {\"w\":\"the word\",\"pos\":\"part of speech\",\"say\":\"simple stress guide like ar-TIK-yuh-layt\",\"m\":\"plain meaning in one or two sentences\",\"ex\":[\"example in a business setting\",\"example in an academic setting\",\"example in a meeting\"],\"col\":\"common collocations, comma separated\",\"syn\":\"two or three near-synonyms and how each differs\",\"tip\":\"register, nuance or a common mistake, including any usage that differs in West African English\"}";
+  try{
+    let j;try{j=await sample.json(prompt)}catch(e){if(e&&e.code)throw e;const r=await sample(prompt);const m=(r.text||"").match(/\{[\s\S]*\}/);j=JSON.parse(m?m[0]:"{}")}
+    if(!j||!j.w||!j.m)throw new Error("empty");
+    const e={w:String(j.w).slice(0,60),pos:String(j.pos||""),say:String(j.say||""),m:String(j.m),ex:(Array.isArray(j.ex)?j.ex:[j.ex]).filter(Boolean).map(String).slice(0,3),col:String(j.col||""),syn:String(j.syn||""),tip:String(j.tip||""),cat:"My words"};
+    const k=wkey(e.w),bank=BANK.find(b=>wkey(b.w)===k);
+    if(!bank){const keys=Object.keys(my());if(keys.length>=300)delete my()[keys[0]];my()[k]=Object.assign({box:0,due:today()},my()[k]||{},{e});save()}
+    box.innerHTML=`<div style="margin-top:14px">${wordCard(bank||e)}</div><p class="muted">${bank?"":"Saved to My words for review."}</p>`;syncTts();syncCoach();
+  }catch(e){box.innerHTML='<p class="note" style="margin-top:14px">'+(e&&e.code==="rate_limited"?"Too many look-ups just now. Try again in a minute.":"The look-up did not work just now. Try again shortly.")+"</p>"}
+}
+function renderFlash(){
+  const f=wb.flash;
+  if(f.i>=f.list.length){wb.flash=null;$("#view").innerHTML=`<div class="card flash"><h2>Review done.</h2><p class="lead" style="margin:10px auto 18px">${f.list.length} word${f.list.length>1?"s":""} reviewed, +${f.list.length*2} XP. Use one of them in a real conversation today.</p><button class="pri" data-act="wback">Back to the word bank</button></div>`;return}
+  const e=findWord(f.list[f.i]);
+  $("#view").innerHTML=`<div class="card flash"><p class="muted">Word ${f.i+1} of ${f.list.length}</p><h2>${esc(e.w)}</h2><p class="muted">${esc(e.pos)}</p>
+  ${f.shown?wordCard(e)+`<p style="margin-top:16px"><b>How well did you know it?</b></p><div class="row" style="justify-content:center"><button data-act="wgrade" data-g="0">Didn't know</button><button data-act="wgrade" data-g="1">Partly</button><button class="go" data-act="wgrade" data-g="2">Knew it</button></div>`:`<p class="lead" style="margin:12px auto 18px">Say the meaning out loud, then use it in a sentence about your own work. Then check.</p><button class="pri" data-act="wshow">Show meaning</button>`}
+  <p style="margin-top:18px"><button data-act="wback">Stop review</button></p></div>`;
+  syncTts();syncCoach();
+}
+async function checkSentence(card,btn){
+  const e=findWord(card.dataset.w),t=card.querySelector(".wuse textarea").value.trim(),out=card.querySelector(".wres");
+  if(!t){out.innerHTML='<p class="note">Write a sentence first.</p>';return}
+  btn.disabled=true;out.innerHTML='<p class="note">Checking...</p>';
+  const prompt="A professional (academic lead, business) is practising the word \""+e.w+"\" (meaning: "+e.m+"). Judge whether their sentence uses it correctly and naturally for an international professional audience. Sentence: \"\"\""+t+"\"\"\"\nReply with JSON only: {\"ok\":true or false,\"verdict\":\"one short sentence\",\"better\":\"an improved version of their sentence\",\"why\":\"one short reason\"}";
+  try{let j;try{j=await sample.json(prompt)}catch(x){if(x&&x.code)throw x;const r=await sample(prompt);const m=(r.text||"").match(/\{[\s\S]*\}/);j=JSON.parse(m?m[0]:"{}")}
+    out.innerHTML=`<div class="note"><b style="color:${j.ok?"var(--band)":"var(--red)"}">${j.ok?"Correct usage.":"Not quite."}</b> ${esc(j.verdict||"")}${j.better?`<br><b>Stronger:</b> ${esc(j.better)}`:""}${j.why?`<br><span class="muted">${esc(j.why)}</span>`:""}</div>`;
+    addXp(5,null);
+  }catch(x){out.innerHTML='<p class="note">The check did not work just now. Compare with the examples instead.</p>'}
+  btn.disabled=false;
+}
+
+function renderToolkit(){
+  const box=(t,items)=>`<div class="card"><h3>${t}</h3><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`;
+  $("#view").innerHTML=`<div class="card" style="margin-bottom:16px"><h2>Your speaking toolkit</h2><p class="lead">The habits behind every drill. Read one card before an important meeting.</p></div>
+  <div class="grid2 tk">
+  ${box("Academic presentations",["Open with your question or one striking number, never \"So, today I'll talk about...\"","Preview: \"I will cover three things: method, findings, implications.\"","One message per slide. Say the message first, then: \"As this chart shows...\"","Calibrate claims: <b>suggests</b> (some evidence), <b>indicates</b> (good evidence), <b>demonstrates</b> (strong evidence).","Own limitations: \"A limitation of this study is... However, ...\"","Face the audience, not the screen. Pause after each key finding.","Close: summary, contribution, then \"I welcome your questions.\""])}
+  ${box("Chairing and speaking in meetings",["Open: \"Thank you for coming. Our purpose today is... We have three items and forty-five minutes.\"","Move on: \"Let's move to item two.\" Park: \"Let's take that offline.\"","Include: \"Aminata, we haven't heard from you yet. What's your view?\"","Interrupt politely: \"If I may come in here...\" / \"Can I add one point?\"","Disagree: \"I see it differently, and here is why.\"","Close with decision, owner, deadline: \"So: Musa owns the report, due Friday.\"","Follow up in writing within 24 hours."])}
+  ${box("Replace fillers with silence",["When you feel <b>um</b> coming, close your lips and pause for one beat.","Pause before key words: it makes them land.","Breathe at every full stop, not in the middle of an idea.","Finish sentences with a falling tone. Rising endings sound like questions."])}
+  ${box("Bridges when you need thinking time",["\"The key point is this.\"","\"Let me be specific.\"","\"Here is why that matters.\"","\"There are two parts to that.\"","\"Let me put that in context.\""])}
+  ${box("Drop hedges, use commitment",["<b>I think maybe we should</b> → I recommend","<b>I just wanted to ask</b> → Could you","<b>Hopefully it will</b> → It will / We expect it to","<b>Sorry to bother you</b> → Thank you for your time","<b>I'm not an expert, but</b> → (delete it)"])}
+  ${box("Signposting that guides listeners",["\"I have three points.\" Then: first, second, finally.","\"To summarise...\" / \"The bottom line is...\"","\"That brings me to...\"","\"What this means for us is...\""])}
+  ${box("Handling hard questions",["\"That's a fair question. The short answer is... The longer answer is...\"","\"I don't have that figure with me. I'll send it by Friday.\"","\"Let me make sure I understand: you're asking...\"","Answer, then stop. Silence after an answer is strength."])}
+  ${box("Frameworks to answer anything",Object.values(FW).map(f=>`<b>${esc(f.name)}</b> ${esc(f.use)}: ${f.steps.map(s=>esc(s[0])).join(" → ")}`))}
+  ${box("Openers that take the room",["\"Good morning. In the next ten minutes, I'll show you...\"","\"Here is the decision we need today.\"","\"Let me start with one number.\"","Never open with an apology or \"so, um\"."])}
+  ${box("Daily method",["Do the five steps every day, even on busy days: about ten minutes.","Say every strong sentence out loud; reading silently does not train your mouth.","Record a weekly 2-minute talk on your phone and listen back.","One real-world rep a day: use a pause instead of a filler in a real conversation."])}
+  </div>`;
+}
+
+function route(){
+  const h=(location.hash||"#today").slice(1);
+  const v=["today","practice","words","progress","toolkit"].includes(h)?h:"today";
+  if(v!=="words")wb.flash=null;
+  if(rec.on)stopRec();
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));
+  mode=v;
+  if(v==="today"){L=lessonFor(false);renderToday()}else if(v==="practice")renderPractice();else if(v==="words")renderWords();else if(v==="progress")renderProgress();else renderToolkit();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="focus"){if(rec.on)stopRec();S.focus=b.dataset.f;save();if(mode==="practice"){practiceKind=null;renderPractice()}else{L=lessonFor(false);renderToday()}}
+  else if(a==="goto"){if(rec.on)stopRec();step=b.dataset.step;L=lessonFor(false);renderToday()}
+  else if(a==="next"){step=curStep();renderToday();window.scrollTo({top:0,behavior:"smooth"})}
+  else if(a==="pstart"){practiceKind=b.dataset.step;renderPractice()}
+  else if(a==="pback"){if(rec.on)stopRec();practiceKind=null;renderPractice()}
+  else if(a==="pagain"){renderPractice()}
+  else if(a==="sayp"){speak($("#stage").dataset.say)}
+  else if(a==="say"){const t=document.getElementById(b.dataset.say);if(t)speak(t.textContent)}
+  else if(a==="wcat"){wb.cat=b.dataset.c;document.querySelectorAll(".chips button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});renderWList()}
+  else if(a==="wflash"){const l=dueList();if(l.length){wb.flash={list:l.slice(0,20),i:0,shown:false};renderFlash();window.scrollTo({top:0})}}
+  else if(a==="wshow"){wb.flash.shown=true;renderFlash()}
+  else if(a==="wgrade"){const f=wb.flash,k=f.list[f.i],it=my()[k],g=+b.dataset.g;
+    it.box=g===0?1:g===1?Math.max(1,it.box||1):Math.min(BOXDAYS.length-1,(it.box||0)+1);it.due=addDays(g===0?1:BOXDAYS[it.box]);
+    f.i++;f.shown=false;addXp(2,null);renderFlash()}
+  else if(a==="wback"){wb.flash=null;renderWords()}
+  else{
+    const card=b.closest(".wc");if(!card)return;const e=findWord(card.dataset.w);if(!e)return;const k=wkey(e.w);
+    if(a==="wsay")speak(e.w+". "+e.m+" For example: "+(Array.isArray(e.ex)?e.ex[0]:e.ex));
+    else if(a==="wsave"){if(my()[k]){delete my()[k];b.textContent="Save for review"}else{my()[k]={box:0,due:today()};b.textContent="Saved for review"}save()}
+    else if(a==="wuse"){card.querySelector(".wuse").classList.toggle("hide");card.querySelector(".wuse textarea").focus()}
+    else if(a==="wcheck")checkSentence(card,b);
+    else if(a==="wcompare"){card.querySelector(".wres").innerHTML=`<div class="note"><b>Compare your sentence with:</b>${(Array.isArray(e.ex)?e.ex:[e.ex]).map(x=>"<br>"+esc(x)).join("")}</div>`}
+  }
+});
+window.addEventListener("hashchange",route);
+renderStats();route();
+
+/* ---------- Offline edition: browser speech, browser voice, app install ---------- */
+{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    const Lp=[],Lf=[],Ls=[];let r=null,want=false;
+    const netNote=()=>{const n=$("#micNote");if(n)n.textContent="Transcription needs a connection right now. Keep speaking with the timer, then type what you said."};
+    dict={
+      start(){return new Promise((res,rej)=>{try{
+        r=new SR();r.lang="en-GB";r.continuous=true;r.interimResults=true;
+        r.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)Lf.forEach(f=>f({text:t.trim()}));else interim+=t}Lp.forEach(f=>f({text:interim.trim()}))};
+        r.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){want=false;rej({code:"not_granted"})}else if(ev.error==="network"){want=false;netNote()}};
+        r.onend=()=>{if(want){try{r.start()}catch(x){}}else Ls.forEach(f=>f({state:"idle"}))};
+        want=true;r.start();Ls.forEach(f=>f({state:"listening"}));res();
+      }catch(x){rej(x)}})},
+      stop(){want=false;return new Promise(res=>{if(!r)return res();const t=setTimeout(res,1500);const old=r.onend;r.onend=ev=>{clearTimeout(t);old&&old(ev);res()};try{r.stop()}catch(x){res()}})},
+      onPartial(f){Lp.push(f)},onFinal(f){Lf.push(f)},onState(f){Ls.push(f)}
+    };
+    dict.onPartial(({text})=>{rec.partial=text||"";if(rec.on&&rec.ta)rec.ta.value=recText()});
+    dict.onFinal(({text})=>{if(text)rec.base=(rec.base+" "+text).trim();rec.partial="";if(rec.ta)rec.ta.value=recText()});
+    const n=$("#micNote");if(n)n.textContent=micLine();
+  }
+  if("speechSynthesis" in window){
+    tts={speak(text,o){return new Promise((res,rej)=>{try{
+      speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=(o&&o.rate)||1;
+      const vs=speechSynthesis.getVoices();const v=vs.find(x=>/^en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+      u.onend=res;u.onerror=rej;speechSynthesis.speak(u);
+    }catch(x){rej(x)}})}};
+    syncTts();
+  }
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+  let deferred=null;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;const b=$("#inst");b.textContent="Install app";b.classList.remove("hide");b.onclick=async()=>{b.classList.add("hide");deferred.prompt();deferred=null}});
+  const on=()=>{const o=$("#offl");if(o)o.classList.toggle("hide",navigator.onLine)};
+  window.addEventListener("online",on);window.addEventListener("offline",on);on();
+}
+(async()=>{
+  const c=null;if(!c)return;
+  c.use("dictation").then(d=>{if(d){dict=d;
+    d.onPartial(({text})=>{rec.partial=text||"";if(rec.on&&rec.ta)rec.ta.value=recText()});
+    d.onFinal(({text})=>{if(text)rec.base=(rec.base+" "+text).trim();rec.partial="";if(rec.ta)rec.ta.value=recText()});
+    d.onState(({state})=>{if(state==="idle"&&rec.on&&rec.ta)rec.ta.value=recText()});
+    const n=$("#micNote");if(n)n.textContent=micLine();}}).catch(()=>{});
+  c.use("sample").then(s=>{sample=s||null;syncCoach()}).catch(()=>{});
+  c.use("tts").then(t=>{tts=t||null;syncTts()}).catch(()=>{});
+  c.use("desktop").then(async d=>{
+    if(!d||d.fs||!d.install)return;
+    const st=await d.install.state();const b=$("#inst");
+    if(st==="available"){b.textContent="Install as app";b.onclick=()=>d.install.request().catch(()=>{});b.classList.remove("hide")}
+    else if(st==="installed"&&d.install.open){b.textContent="Open the app";b.onclick=()=>d.install.open().catch(()=>{});b.classList.remove("hide")}
+  }).catch(()=>{});
+  try{
+    const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;const ref=d.collection("data/users/"+id).doc("progress");
+    const to=setTimeout(()=>{},10000);
+    const snap=await ref.get();clearTimeout(to);
+    if(snap.exists){const r=snap.data();if((r.updated||0)>(S.updated||0)){S=Object.assign({},S,JSON.parse(JSON.stringify(r)));saveLocal()}}
+    docRef=ref;
+    if(!snap.exists&&S.xp>0||(snap.exists&&(snap.data().updated||0)<(S.updated||0)))saveRemote();
+    renderStats();if(mode==="progress")renderProgress();if(mode==="today"&&!rec.on){step=null;renderToday()}
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
