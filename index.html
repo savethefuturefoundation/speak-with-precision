@@ -790,7 +790,7 @@ function renderProgress(){
    <div class="card"><h3 style="font-size:20px;margin-bottom:10px">Last 16 weeks</h3><div class="heat">${cells.join("")}</div><p class="muted">Dark green means the daily goal of ${GOAL} XP was met. Consistency beats intensity.</p></div>
   </div>
   <div class="card" style="margin-top:16px"><h3 style="font-size:20px">Fillers per minute in your 60-second talks</h3><p class="muted" style="margin:4px 0 8px">Target: under 1 per minute. Lower is better.</p>
-  ${talks.length>=2?'<div class="fig"><svg id="chart"></svg></div>':'<p class="note">Your trend appears after two filler-free talks. Complete step 3 of today\'s lesson to start the line.</p>'}</div>`;
+  ${talks.length>=2?'<div class="fig"><svg id="chart"></svg></div>':'<p class="note">Your trend appears after two filler-free talks. Complete step 3 of today\'s lesson to start the line.</p>'}</div>${moveCardHTML()}`;
   const s=$("#chart");if(!s)return;
   const data=talks.slice(-30);
   const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m={l:34,r:16,t:14,b:26};const mx=Math.max(4,...data.map(x=>x.fpm))*1.1;
@@ -880,6 +880,48 @@ async function checkSentence(card,btn){
   btn.disabled=false;
 }
 
+/* ---------- Move progress between versions ---------- */
+function moveCardHTML(){return`<div class="card" style="margin-top:16px"><h3 style="font-size:20px">Move progress between versions</h3>
+  <p class="muted" style="margin:6px 0 12px">Carry your XP, streak, history and saved words between the Claude version and the offline app. Copy the code here, then paste it into Progress in the other version. Merging keeps the best of both, so doing it twice never double-counts.</p>
+  <div class="row"><button class="pri" data-act="pcopy">Copy my progress code</button><span id="pCopied" class="muted"></span></div>
+  <textarea id="pOut" class="hide" readonly aria-label="Your progress code"></textarea>
+  <label for="pIn" style="display:block;margin-top:16px;font-weight:600">Paste a code from the other version</label>
+  <textarea id="pIn" placeholder="SWP1-..." autocomplete="off" spellcheck="false"></textarea>
+  <div class="row"><button class="go" data-act="pmerge">Merge into this version</button></div><div id="pMsg"></div></div>`}
+function exportCode(){
+  const s=JSON.stringify({v:1,days:S.days,hist:S.hist,my:my(),best:S.best||0,done:S.done});
+  const bytes=new TextEncoder().encode(s);let bin="";for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return"SWP1-"+btoa(bin);
+}
+function importCode(code){
+  const m=String(code||"").replace(/\s+/g,"").match(/^SWP1-([A-Za-z0-9+/=]+)$/);
+  if(!m)throw new Error("format");
+  const bin=atob(m[1]);const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+  if(!o||o.v!==1||typeof o.days!=="object")throw new Error("format");
+  const before=Object.keys(S.days).length,wBefore=Object.keys(my()).length;
+  for(const [k,v] of Object.entries(o.days||{}))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&isFinite(+v)&&+v>0)S.days[k]=Math.max(S.days[k]||0,Math.round(+v));
+  const sum=Object.values(S.days).reduce((a,b)=>a+(+b||0),0);S.xp=Math.max(S.xp,sum);
+  const seen=new Set(S.hist.map(h=>h.t));
+  for(const h of (Array.isArray(o.hist)?o.hist:[]))if(h&&isFinite(+h.t)&&!seen.has(+h.t)){seen.add(+h.t);S.hist.push({d:String(h.d||"").slice(0,10),t:+h.t,kind:String(h.kind||""),fpm:+h.fpm||0,wpm:+h.wpm||0,hedges:+h.hedges||0,score:+h.score||0})}
+  S.hist.sort((a,b)=>a.t-b.t);
+  for(const [k,v] of Object.entries(o.my||{})){
+    if(!v||typeof v!=="object")continue;const key=wkey(k).slice(0,60);if(!key)continue;
+    const cur=my()[key];if(cur&&(cur.box||0)>=(+v.box||0))continue;
+    const it={box:Math.max(0,Math.min(5,+v.box||0)),due:/^\d{4}-\d{2}-\d{2}$/.test(v.due)?v.due:today()};
+    if(v.e&&typeof v.e==="object"){const e=v.e;it.e={w:String(e.w||key).slice(0,60),pos:String(e.pos||""),say:String(e.say||""),m:String(e.m||""),ex:(Array.isArray(e.ex)?e.ex:[e.ex]).filter(Boolean).map(String).slice(0,3),col:String(e.col||""),syn:String(e.syn||""),tip:String(e.tip||""),cat:"My words"}}
+    else if(cur&&cur.e)it.e=cur.e;
+    if(!it.e&&!BANK.find(b=>wkey(b.w)===key))continue;
+    my()[key]=it;
+  }
+  const t=today(),od=o.done&&Array.isArray(o.done[t])?o.done[t]:[];
+  S.done[t]=[...new Set([...(S.done[t]||[]),...od.filter(x=>XP[x])])];
+  let d=new Date();if(!(S.days[dstr(d)]>0))d.setDate(d.getDate()-1);let run=0;while(S.days[dstr(d)]>0){run++;d.setDate(d.getDate()-1)}
+  const active=Object.keys(S.days).filter(k=>S.days[k]>0).sort();
+  S.last=active.length?active[active.length-1]:S.last;S.streak=Math.max(run,S.last===t?S.streak:0);S.best=Math.max(S.best||0,+o.best||0,S.streak);
+  prune();save();renderStats();
+  return{days:Object.keys(S.days).length-before,words:Object.keys(my()).length-wBefore};
+}
+
 function renderToolkit(){
   const box=(t,items)=>`<div class="card"><h3>${t}</h3><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`;
   $("#view").innerHTML=`<div class="card" style="margin-bottom:16px"><h2>Your speaking toolkit</h2><p class="lead">The habits behind every drill. Read one card before an important meeting.</p></div>
@@ -917,6 +959,10 @@ document.addEventListener("click",e=>{
   else if(a==="pagain"){renderPractice()}
   else if(a==="sayp"){speak($("#stage").dataset.say)}
   else if(a==="say"){const t=document.getElementById(b.dataset.say);if(t)speak(t.textContent)}
+  else if(a==="pcopy"){const code=exportCode(),ta=$("#pOut");ta.value=code;ta.classList.remove("hide");ta.focus();ta.select();
+    const done=ok=>{$("#pCopied").textContent=ok?"Copied. Now paste it into the other version.":"Select the code below and copy it."};
+    try{navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false))}catch(x){done(false)}}
+  else if(a==="pmerge"){const msg=$("#pMsg");try{const r=importCode($("#pIn").value);$("#pIn").value="";renderProgress();$("#pMsg").innerHTML=`<p class="note"><b>Merged.</b> ${r.days>0?r.days+" new practice day"+(r.days>1?"s":"")+" added":"No new days"}, ${r.words>0?r.words+" new saved word"+(r.words>1?"s":""):"no new words"}. You now have ${S.xp} XP and a ${streakNow()}-day streak.</p>`}catch(x){msg.innerHTML='<p class="note">That code was not recognised. Copy it again from the other version and paste the whole thing, starting with SWP1-.</p>'}}
   else if(a==="wcat"){wb.cat=b.dataset.c;document.querySelectorAll(".chips button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});renderWList()}
   else if(a==="wflash"){const l=dueList();if(l.length){wb.flash={list:l.slice(0,20),i:0,shown:false};renderFlash();window.scrollTo({top:0})}}
   else if(a==="wshow"){wb.flash.shown=true;renderFlash()}
